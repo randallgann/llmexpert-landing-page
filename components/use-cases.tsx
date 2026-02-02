@@ -1,48 +1,48 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { Megaphone, ShoppingCart, CreditCard, RefreshCw, HelpCircle, Clock, Globe, Shield } from "lucide-react"
+import { FileText, Image, Video, Youtube, Headphones, MessageSquare, Search, Clock } from "lucide-react"
 
 const useCases = [
   {
-    category: "E-commerce",
-    question: "How can we handle order tracking and shipping inquiries automatically?",
-    icon: ShoppingCart,
+    category: "Documents",
+    question: "Want to query PDFs, Word docs, and text files with natural language?",
+    icon: FileText,
   },
   {
-    category: "Billing",
-    question: "Need to automate subscription management and payment questions?",
-    icon: CreditCard,
+    category: "Images",
+    question: "Need AI to understand and analyze your photos and screenshots?",
+    icon: Image,
   },
   {
-    category: "Returns",
-    question: "Want to streamline refund requests and return processes?",
-    icon: RefreshCw,
+    category: "Videos",
+    question: "Looking to extract insights from video recordings and presentations?",
+    icon: Video,
   },
   {
-    category: "FAQ",
-    question: "How do we deflect common questions before they reach agents?",
-    icon: HelpCircle,
+    category: "YouTube",
+    question: "Want to import and search entire YouTube channels or playlists?",
+    icon: Youtube,
   },
   {
-    category: "24/7 Support",
-    question: "Need round-the-clock support without overnight staffing?",
+    category: "Audio",
+    question: "Need to transcribe and search podcasts, meetings, and voice notes?",
+    icon: Headphones,
+  },
+  {
+    category: "Conversations",
+    question: "Looking for an AI assistant that knows your personal knowledge base?",
+    icon: MessageSquare,
+  },
+  {
+    category: "Research",
+    question: "Want to find connections across all your content instantly?",
+    icon: Search,
+  },
+  {
+    category: "24/7 Access",
+    question: "Need instant answers from your knowledge base anytime, anywhere?",
     icon: Clock,
-  },
-  {
-    category: "Multilingual",
-    question: "Want to support customers in multiple languages instantly?",
-    icon: Globe,
-  },
-  {
-    category: "Compliance",
-    question: "Looking to ensure consistent, compliant responses every time?",
-    icon: Shield,
-  },
-  {
-    category: "Outreach",
-    question: "How can we proactively engage customers before issues arise?",
-    icon: Megaphone,
   },
 ]
 
@@ -72,7 +72,7 @@ export function UseCases() {
           transition={{ duration: 0.5 }}
           className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4"
         >
-          What will you automate?
+          What will you build?
         </motion.h2>
         <motion.p
           initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
@@ -81,7 +81,7 @@ export function UseCases() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto"
         >
-          From simple FAQs to complex workflows, Electric handles it all
+          From documents to multimedia, llmexpert.io handles it all
         </motion.p>
       </div>
 

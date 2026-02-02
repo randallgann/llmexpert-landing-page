@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Electric Lime theme - #d9f99d accent with #bef264 hover */
+/* llmexpert.io Blue theme - #0066cc accent with #3399ff hover */
 :root {
   --background: oklch(0.08 0 0);
   --foreground: oklch(0.95 0 0);
@@ -11,36 +11,36 @@
   --card-foreground: oklch(0.95 0 0);
   --popover: oklch(0.11 0 0);
   --popover-foreground: oklch(0.95 0 0);
-  /* Primary is electric lime #d9f99d */
-  --primary: oklch(0.92 0.16 125);
-  --primary-foreground: oklch(0.08 0 0);
+  /* Primary is llmexpert blue #0066cc */
+  --primary: oklch(0.55 0.18 250);
+  --primary-foreground: oklch(0.98 0 0);
   --secondary: oklch(0.14 0 0);
   --secondary-foreground: oklch(0.85 0 0);
   --muted: oklch(0.18 0 0);
   --muted-foreground: oklch(0.6 0 0);
-  /* Accent matches primary lime */
-  --accent: oklch(0.92 0.16 125);
-  --accent-foreground: oklch(0.08 0 0);
+  /* Accent matches primary blue */
+  --accent: oklch(0.55 0.18 250);
+  --accent-foreground: oklch(0.98 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
   /* Border matches #262626 */
   --border: oklch(0.2 0 0);
   --input: oklch(0.14 0 0);
-  --ring: oklch(0.92 0.16 125);
-  --chart-1: oklch(0.92 0.16 125);
-  --chart-2: oklch(0.8 0.14 125);
-  --chart-3: oklch(0.65 0.1 125);
-  --chart-4: oklch(0.5 0.06 125);
-  --chart-5: oklch(0.4 0.02 125);
+  --ring: oklch(0.55 0.18 250);
+  --chart-1: oklch(0.65 0.18 250);
+  --chart-2: oklch(0.55 0.16 250);
+  --chart-3: oklch(0.45 0.14 250);
+  --chart-4: oklch(0.35 0.1 250);
+  --chart-5: oklch(0.25 0.06 250);
   --radius: 0.5rem;
   --sidebar: oklch(0.1 0 0);
   --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.92 0.16 125);
-  --sidebar-primary-foreground: oklch(0.08 0 0);
+  --sidebar-primary: oklch(0.55 0.18 250);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
   --sidebar-accent: oklch(0.14 0 0);
   --sidebar-accent-foreground: oklch(0.95 0 0);
   --sidebar-border: oklch(0.2 0 0);
-  --sidebar-ring: oklch(0.92 0.16 125);
+  --sidebar-ring: oklch(0.55 0.18 250);
 }
 
 @theme inline {
@@ -96,19 +96,27 @@
   }
 }
 
-/* Updated glow to use electric lime instead of teal */
+/* Hero glow with blue accent */
 .hero-glow {
   background: radial-gradient(
     ellipse 60% 40% at 50% 40%,
-    oklch(0.85 0.16 125 / 0.25) 0%,
-    oklch(0.75 0.12 125 / 0.1) 40%,
+    oklch(0.55 0.18 250 / 0.25) 0%,
+    oklch(0.45 0.14 250 / 0.1) 40%,
     transparent 70%
   );
 }
 
-/* Updated gradient text to lime */
+/* Gradient text with blue */
+.text-gradient-blue {
+  background: linear-gradient(135deg, oklch(0.65 0.2 250) 0%, oklch(0.55 0.18 255) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Keep lime class for backwards compatibility but use blue */
 .text-gradient-lime {
-  background: linear-gradient(135deg, oklch(0.92 0.18 125) 0%, oklch(0.8 0.14 130) 100%);
+  background: linear-gradient(135deg, oklch(0.65 0.2 250) 0%, oklch(0.55 0.18 255) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -144,10 +152,10 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Fixed selection - solid color without opacity for vibrant appearance */
+/* Selection with blue accent */
 ::selection {
-  background: oklch(0.85 0.2 125);
-  color: oklch(0.08 0 0);
+  background: oklch(0.55 0.2 250);
+  color: oklch(0.98 0 0);
 }
 
 /* Letter spacing for headings */

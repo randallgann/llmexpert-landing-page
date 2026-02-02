@@ -5,29 +5,34 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const faqs = [
   {
-    question: "How quickly can I deploy an AI support agent?",
+    question: "What file types can I upload?",
     answer:
-      "Most teams have their first AI agent live within 30 minutes. Simply connect your knowledge base, customize responses, and deploy. No coding required.",
+      "llmexpert.io supports a wide range of file types including PDF, Word documents (DOC, DOCX), text files, images (JPEG, PNG, GIF), audio files (MP3, WAV, M4A), video files (MP4, MOV, AVI), and YouTube channels/videos. Our AI processes and indexes content from all these formats.",
   },
   {
-    question: "Can Electric integrate with my existing tools?",
+    question: "How is my data secured?",
     answer:
-      "Yes! Electric integrates with popular helpdesks like Zendesk, Intercom, and Freshdesk, plus CRMs like Salesforce and HubSpot. We also offer a REST API for custom integrations.",
+      "Your data security is our top priority. All uploads are encrypted in transit and at rest. We use industry-standard encryption protocols and never share your data with third parties. Your knowledge base is completely private and only accessible by you.",
   },
   {
-    question: "What happens when the AI can't answer a question?",
+    question: "Can I integrate with other tools?",
     answer:
-      "Electric seamlessly escalates to human agents when needed, providing full conversation context. You can customize escalation rules based on sentiment, topic, or customer tier.",
+      "Yes! Premium and Enterprise plans include API access for custom integrations. You can connect llmexpert.io to your existing workflows, applications, and services. We also offer webhooks for real-time notifications.",
   },
   {
-    question: "How does Electric learn from my data?",
+    question: "How accurate are the AI responses?",
     answer:
-      "Electric uses your knowledge base, past tickets, and FAQs to train custom models. The AI continuously improves from agent corrections and customer feedback.",
+      "Our AI provides highly accurate responses based on your uploaded content. It cites sources so you can verify answers. The accuracy depends on the quality and completeness of your knowledge base - the more relevant content you add, the better the responses.",
   },
   {
-    question: "Is my customer data secure?",
+    question: "What happens if I exceed my plan limits?",
     answer:
-      "Absolutely. Electric is SOC 2 Type II certified and GDPR compliant. All data is encrypted at rest and in transit. We never use your data to train models for other customers.",
+      "If you approach your document or query limits, we'll notify you in advance. You can upgrade your plan at any time to increase your limits. We never delete your content - you just won't be able to add more until you upgrade or a new billing cycle begins.",
+  },
+  {
+    question: "Can I import YouTube channels?",
+    answer:
+      "Yes! With Premium and Enterprise plans, you can import entire YouTube channels or individual videos. Our AI transcribes the audio and indexes the content, making it searchable alongside your other documents.",
   },
 ]
 
@@ -44,9 +49,9 @@ export function FAQ() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
-            Frequently asked <span className="text-gradient-lime">questions</span>
+            Frequently asked <span className="text-gradient-blue">questions</span>
           </h2>
-          <p className="text-muted-foreground">Everything you need to know about Electric</p>
+          <p className="text-muted-foreground">Everything you need to know about llmexpert.io</p>
         </motion.div>
 
         <motion.div

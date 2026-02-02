@@ -13,10 +13,10 @@ const _ptMono = PT_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Electric - AI Customer Support",
+  title: "llmexpert.io - Build Your Personal AI Assistant",
   description:
-    "Transform your customer support with Electric. AI-powered support agents that resolve issues instantly, 24/7.",
-  generator: "v0.app",
+    "Upload documents, photos, audio, video and YouTube channels to create your own AI-powered knowledge base. Query your content with natural language.",
+  generator: "llmexpert.io",
   icons: {
     icon: [
       {
