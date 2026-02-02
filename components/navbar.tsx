@@ -3,94 +3,19 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuLabel,
-} from "@/components/ui/dropdown-menu"
-import {
-  Menu,
-  X,
-  ArrowRight,
-  ChevronDown,
-  MessageSquare,
-  Sparkles,
-  Layers,
-  Wand2,
-  Bot,
-  BarChart3,
-  Megaphone,
-  Zap,
-  Lock,
-} from "lucide-react"
+import { Menu, X, ArrowRight, Brain } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
+import { useConfig } from "@/hooks/use-config"
 
 const navLinks = [
   { href: "#features", label: "Features" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#docs", label: "Docs" },
+  { href: "#contact", label: "Contact" },
 ]
-
-const workflowItems = [
-  { href: "/workflows/chat-support", label: "Chat Support", icon: MessageSquare },
-  { href: "/workflows/ticket-routing", label: "Ticket Routing", icon: Sparkles },
-  { href: "/workflows/multi-channel", label: "Multi-Channel", icon: Layers },
-  { href: "/workflows/custom-agents", label: "Custom Agents", icon: Wand2 },
-]
-
-const toolsMenu = {
-  free: [
-    {
-      category: "Chat",
-      items: [
-        { href: "/tools/free/chat-widget", label: "Chat Widget", icon: MessageSquare },
-        { href: "/tools/free/response-templates", label: "Response Templates", icon: Bot },
-      ],
-    },
-    {
-      category: "Analytics",
-      items: [
-        { href: "/tools/free/basic-analytics", label: "Basic Analytics", icon: BarChart3 },
-        { href: "/tools/free/satisfaction-surveys", label: "Satisfaction Surveys", icon: BarChart3 },
-      ],
-    },
-  ],
-  paid: [
-    {
-      category: "AI Agents",
-      items: [
-        { href: "/tools/paid/ai-agent-builder", label: "AI Agent Builder", icon: Bot },
-        { href: "/tools/paid/intent-detection", label: "Intent Detection", icon: Sparkles },
-      ],
-    },
-    {
-      category: "Automation",
-      items: [
-        { href: "/tools/paid/workflow-automation", label: "Workflow Automation", icon: Zap },
-        { href: "/tools/paid/smart-escalation", label: "Smart Escalation", icon: Zap },
-      ],
-    },
-    {
-      category: "Campaigns",
-      items: [
-        { href: "/tools/paid/proactive-chat", label: "Proactive Chat", icon: Megaphone },
-        { href: "/tools/paid/targeted-messages", label: "Targeted Messages", icon: Megaphone },
-      ],
-    },
-    {
-      category: "Insights",
-      items: [
-        { href: "/tools/paid/sentiment-analysis", label: "Sentiment Analysis", icon: BarChart3 },
-        { href: "/tools/paid/conversation-insights", label: "Conversation Insights", icon: BarChart3 },
-      ],
-    },
-  ],
-}
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { config } = useConfig()
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -103,108 +28,34 @@ export function Navbar() {
     }
   }, [mobileMenuOpen])
 
+  const handleLogin = () => {
+    if (config?.loginUrl) {
+      window.location.href = config.loginUrl
+    }
+  }
+
+  const handleSignup = () => {
+    if (config?.signupUrl) {
+      window.location.href = config.signupUrl
+    }
+  }
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       <nav className="mx-auto max-w-6xl px-2 sm:px-4 lg:px-8 py-4" aria-label="Main navigation">
         <div className="flex h-14 items-center justify-between bg-background/60 backdrop-blur-xl border border-border/50 rounded-full px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2" aria-label="Electric home">
-            <Zap className="w-5 sm:w-6 h-5 sm:h-6 text-primary" aria-hidden="true" />
+          <Link href="/" className="flex items-center gap-2" aria-label="llmexpert.io home">
+            <Brain className="w-5 sm:w-6 h-5 sm:h-6 text-primary" aria-hidden="true" />
             <span
               className="font-[family-name:var(--font-pt-mono)] font-bold text-base sm:text-lg text-foreground"
-              style={{ letterSpacing: "-0.05em" }}
+              style={{ letterSpacing: "-0.02em" }}
             >
-              Electric
+              llmexpert.io
             </span>
           </Link>
 
           {/* Desktop Navigation - hidden below lg */}
           <div className="hidden lg:flex items-center gap-8">
-            {/* Tools Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors outline-none">
-                Tools
-                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="w-[480px] max-w-[calc(100vw-2rem)] bg-card/95 backdrop-blur-xl border-border p-4"
-              >
-                <div className="grid grid-cols-2 gap-6">
-                  {/* Free Tools Column */}
-                  <div>
-                    <DropdownMenuLabel className="flex items-center gap-2 text-primary font-semibold mb-2">
-                      Free Tools
-                    </DropdownMenuLabel>
-                    {toolsMenu.free.map((cat) => (
-                      <div key={cat.category} className="mb-3">
-                        <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1 px-2">
-                          {cat.category}
-                        </div>
-                        {cat.items.map((item) => (
-                          <DropdownMenuItem key={item.href} asChild className="group">
-                            <Link href={item.href} className="flex items-center gap-2 cursor-pointer">
-                              <item.icon
-                                className="w-4 h-4 text-primary group-data-[highlighted]:text-black transition-colors"
-                                aria-hidden="true"
-                              />
-                              {item.label}
-                            </Link>
-                          </DropdownMenuItem>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                  {/* Paid Tools Column */}
-                  <div>
-                    <DropdownMenuLabel className="flex items-center gap-2 text-primary font-semibold mb-2">
-                      <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                      Pro Tools
-                    </DropdownMenuLabel>
-                    {toolsMenu.paid.map((cat) => (
-                      <div key={cat.category} className="mb-3">
-                        <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1 px-2">
-                          {cat.category}
-                        </div>
-                        {cat.items.map((item) => (
-                          <DropdownMenuItem key={item.href} asChild className="group">
-                            <Link href={item.href} className="flex items-center gap-2 cursor-pointer">
-                              <item.icon
-                                className="w-4 h-4 text-primary group-data-[highlighted]:text-black transition-colors"
-                                aria-hidden="true"
-                              />
-                              {item.label}
-                            </Link>
-                          </DropdownMenuItem>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {/* Workflows Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors outline-none">
-                Workflows
-                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56 bg-card/95 backdrop-blur-xl border-border">
-                {workflowItems.map((item) => (
-                  <DropdownMenuItem key={item.href} asChild className="group">
-                    <Link href={item.href} className="flex items-center gap-2 cursor-pointer">
-                      <item.icon
-                        className="w-4 h-4 text-primary group-data-[highlighted]:text-black transition-colors"
-                        aria-hidden="true"
-                      />
-                      {item.label}
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {/* Nav Links */}
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -218,10 +69,10 @@ export function Navbar() {
 
           {/* Desktop Buttons - hidden below lg */}
           <div className="hidden lg:flex items-center gap-3">
-            <Button variant="ghost" size="sm" rounded="full">
+            <Button variant="ghost" size="sm" rounded="full" onClick={handleLogin}>
               Log in
             </Button>
-            <Button size="sm" rounded="full" className="gap-1.5">
+            <Button size="sm" rounded="full" className="gap-1.5" onClick={handleSignup}>
               Get Started
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
@@ -260,12 +111,12 @@ export function Navbar() {
             >
               <div className="flex items-center justify-between px-6 py-4 bg-background border-b border-border/50">
                 <Link href="/" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
-                  <Zap className="w-5 h-5 text-primary" aria-hidden="true" />
+                  <Brain className="w-5 h-5 text-primary" aria-hidden="true" />
                   <span
                     className="font-[family-name:var(--font-pt-mono)] font-bold text-base text-foreground"
-                    style={{ letterSpacing: "-0.05em" }}
+                    style={{ letterSpacing: "-0.02em" }}
                   >
-                    Electric
+                    llmexpert.io
                   </span>
                 </Link>
                 <button
@@ -279,70 +130,6 @@ export function Navbar() {
               </div>
 
               <div className="flex-1 overflow-y-auto px-6 pt-4 pb-4">
-                {/* Tools Section */}
-                <div className="px-4 py-2 text-xs font-medium text-primary uppercase tracking-wider">Free Tools</div>
-                {toolsMenu.free.map((cat) => (
-                  <div key={cat.category}>
-                    <div className="px-4 py-1 text-xs text-muted-foreground">{cat.category}</div>
-                    {cat.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="group flex items-center gap-2 px-4 py-3 text-base text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-foreground/10"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        <item.icon
-                          className="w-5 h-5 text-primary group-hover:text-black transition-colors"
-                          aria-hidden="true"
-                        />
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                ))}
-                <div className="px-4 py-2 text-xs font-medium text-primary uppercase tracking-wider flex items-center gap-1">
-                  <Lock className="w-3 h-3" aria-hidden="true" />
-                  Pro Tools
-                </div>
-                {toolsMenu.paid.map((cat) => (
-                  <div key={cat.category}>
-                    <div className="px-4 py-1 text-xs text-muted-foreground">{cat.category}</div>
-                    {cat.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="group flex items-center gap-2 px-4 py-3 text-base text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-foreground/10"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        <item.icon
-                          className="w-5 h-5 text-primary group-hover:text-black transition-colors"
-                          aria-hidden="true"
-                        />
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                ))}
-                <div className="border-t border-border/50 my-3" />
-                {/* Workflows Section */}
-                <div className="px-4 py-2 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Workflows
-                </div>
-                {workflowItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="group flex items-center gap-2 px-4 py-3 text-base text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-foreground/10"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <item.icon
-                      className="w-5 h-5 text-primary group-hover:text-black transition-colors"
-                      aria-hidden="true"
-                    />
-                    {item.label}
-                  </Link>
-                ))}
-                <div className="border-t border-border/50 my-3" />
                 {/* Nav Links Section */}
                 {navLinks.map((link) => (
                   <Link
@@ -357,10 +144,25 @@ export function Navbar() {
               </div>
 
               <div className="px-6 py-4 border-t border-border/50 bg-background flex flex-col gap-3">
-                <Button variant="ghost" rounded="lg" className="justify-center text-base py-6 w-full">
+                <Button
+                  variant="ghost"
+                  rounded="lg"
+                  className="justify-center text-base py-6 w-full"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    handleLogin()
+                  }}
+                >
                   Log in
                 </Button>
-                <Button rounded="full" className="py-6 text-base w-full">
+                <Button
+                  rounded="full"
+                  className="py-6 text-base w-full"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    handleSignup()
+                  }}
+                >
                   Get Started
                 </Button>
               </div>

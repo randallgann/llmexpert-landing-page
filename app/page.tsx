@@ -7,6 +7,7 @@ import { Stats } from "@/components/stats"
 import { Testimonials } from "@/components/testimonials"
 import { Pricing } from "@/components/pricing"
 import { FAQ } from "@/components/faq"
+import { Contact } from "@/components/contact"
 import { FinalCTA } from "@/components/final-cta"
 import { Footer } from "@/components/footer"
 
@@ -32,6 +33,7 @@ export default function Home() {
       <Testimonials />
       <Pricing />
       <FAQ />
+      <Contact />
       <FinalCTA />
       <Footer />
     </main>

@@ -2,312 +2,229 @@
 
 import { motion, useReducedMotion } from "framer-motion"
 
-function LiveChatIllustration() {
+function DocumentQueryIllustration() {
   return (
     <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
       <rect width="400" height="225" fill="oklch(0.11 0 0)" />
-      {/* Chat bubbles */}
+      {/* Document stack */}
       <motion.g
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        <rect x="40" y="40" width="160" height="50" rx="12" fill="oklch(0.18 0 0)" />
-        <rect x="50" y="55" width="80" height="8" rx="4" fill="oklch(0.3 0 0)" />
-        <rect x="50" y="70" width="120" height="8" rx="4" fill="oklch(0.25 0 0)" />
+        <rect x="40" y="50" width="100" height="130" rx="8" fill="oklch(0.18 0 0)" stroke="oklch(0.25 0 0)" />
+        <rect x="50" y="65" width="60" height="6" rx="3" fill="oklch(0.35 0 0)" />
+        <rect x="50" y="80" width="80" height="4" rx="2" fill="oklch(0.25 0 0)" />
+        <rect x="50" y="90" width="70" height="4" rx="2" fill="oklch(0.25 0 0)" />
+        <rect x="50" y="100" width="75" height="4" rx="2" fill="oklch(0.25 0 0)" />
+        <rect x="50" y="120" width="60" height="6" rx="3" fill="oklch(0.35 0 0)" />
+        <rect x="50" y="135" width="80" height="4" rx="2" fill="oklch(0.25 0 0)" />
+        <rect x="50" y="145" width="65" height="4" rx="2" fill="oklch(0.25 0 0)" />
       </motion.g>
+      {/* AI processing animation */}
+      <motion.g
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.5 }}
+      >
+        <circle cx="200" cy="112" r="30" fill="oklch(0.55 0.18 250 / 0.2)" />
+        <motion.circle
+          cx="200"
+          cy="112"
+          r="25"
+          fill="none"
+          stroke="oklch(0.55 0.18 250)"
+          strokeWidth="3"
+          strokeDasharray="100"
+          animate={{ strokeDashoffset: [100, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+        />
+        <text x="190" y="117" fill="oklch(0.55 0.18 250)" fontSize="14" fontFamily="sans-serif" fontWeight="bold">
+          AI
+        </text>
+      </motion.g>
+      {/* Answer bubble */}
       <motion.g
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
+        transition={{ duration: 0.6, delay: 0.8 }}
       >
-        <rect x="200" y="100" width="160" height="50" rx="12" fill="oklch(0.92 0.16 125)" />
-        <rect x="210" y="115" width="100" height="8" rx="4" fill="oklch(0.08 0 0 / 0.3)" />
-        <rect x="210" y="130" width="130" height="8" rx="4" fill="oklch(0.08 0 0 / 0.2)" />
+        <rect x="260" y="60" width="120" height="100" rx="12" fill="oklch(0.55 0.18 250)" />
+        <rect x="275" y="80" width="90" height="6" rx="3" fill="oklch(0.98 0 0 / 0.3)" />
+        <rect x="275" y="95" width="80" height="5" rx="2.5" fill="oklch(0.98 0 0 / 0.2)" />
+        <rect x="275" y="108" width="85" height="5" rx="2.5" fill="oklch(0.98 0 0 / 0.2)" />
+        <rect x="275" y="121" width="70" height="5" rx="2.5" fill="oklch(0.98 0 0 / 0.2)" />
+        <rect x="275" y="140" width="50" height="10" rx="5" fill="oklch(0.98 0 0 / 0.3)" />
       </motion.g>
-      <motion.g
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.6 }}
-      >
-        <rect x="40" y="160" width="140" height="40" rx="12" fill="oklch(0.18 0 0)" />
-        <rect x="50" y="175" width="90" height="8" rx="4" fill="oklch(0.3 0 0)" />
-      </motion.g>
-      {/* Lightning accent */}
+      {/* Connecting arrows */}
       <motion.path
-        d="M340 30 L330 55 L345 55 L335 80"
-        stroke="oklch(0.92 0.16 125)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.8 }}
+        d="M145 112 L165 112"
+        stroke="oklch(0.55 0.18 250 / 0.6)"
+        strokeWidth="2"
+        strokeDasharray="4 4"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.5, delay: 0.4 }}
       />
-      {/* Glow effect */}
-      <circle cx="337" cy="55" r="30" fill="oklch(0.92 0.16 125 / 0.1)" />
+      <motion.path
+        d="M235 112 L255 112"
+        stroke="oklch(0.55 0.18 250 / 0.6)"
+        strokeWidth="2"
+        strokeDasharray="4 4"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.5, delay: 0.7 }}
+      />
     </svg>
   )
 }
 
-function TicketResolutionIllustration() {
+function MediaProcessingIllustration() {
   return (
     <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
       <rect width="400" height="225" fill="oklch(0.11 0 0)" />
-      {/* Ticket cards */}
+      {/* Media cards */}
       <motion.g
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
       >
-        <rect
-          x="30"
-          y="30"
-          width="100"
-          height="80"
-          rx="8"
-          fill="oklch(0.18 0 0)"
-          stroke="oklch(0.25 0 0)"
-          strokeWidth="1"
-        />
-        <rect x="40" y="45" width="60" height="6" rx="3" fill="oklch(0.4 0 0)" />
-        <rect x="40" y="58" width="80" height="5" rx="2.5" fill="oklch(0.3 0 0)" />
-        <rect x="40" y="70" width="50" height="5" rx="2.5" fill="oklch(0.3 0 0)" />
-        <circle cx="110" cy="95" r="8" fill="oklch(0.92 0.16 125)" />
-        <path
-          d="M106 95 L109 98 L114 92"
-          stroke="oklch(0.08 0 0)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        {/* Image card */}
+        <rect x="30" y="30" width="80" height="70" rx="8" fill="oklch(0.18 0 0)" stroke="oklch(0.25 0 0)" />
+        <rect x="38" y="38" width="64" height="40" rx="4" fill="oklch(0.25 0 0)" />
+        <circle cx="52" cy="52" r="8" fill="oklch(0.55 0.18 250 / 0.5)" />
+        <path d="M50 68 L60 58 L70 65 L90 52" stroke="oklch(0.4 0 0)" strokeWidth="2" fill="none" />
+        <text x="40" y="95" fill="oklch(0.5 0 0)" fontSize="8" fontFamily="sans-serif">Images</text>
       </motion.g>
       <motion.g
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.25 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
       >
-        <rect
-          x="150"
-          y="50"
-          width="100"
-          height="80"
-          rx="8"
-          fill="oklch(0.18 0 0)"
-          stroke="oklch(0.25 0 0)"
-          strokeWidth="1"
-        />
-        <rect x="160" y="65" width="60" height="6" rx="3" fill="oklch(0.4 0 0)" />
-        <rect x="160" y="78" width="80" height="5" rx="2.5" fill="oklch(0.3 0 0)" />
-        <rect x="160" y="90" width="50" height="5" rx="2.5" fill="oklch(0.3 0 0)" />
-        <circle cx="230" cy="115" r="8" fill="oklch(0.92 0.16 125)" />
-        <path
-          d="M226 115 L229 118 L234 112"
-          stroke="oklch(0.08 0 0)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        {/* Video card */}
+        <rect x="130" y="30" width="80" height="70" rx="8" fill="oklch(0.18 0 0)" stroke="oklch(0.25 0 0)" />
+        <rect x="138" y="38" width="64" height="40" rx="4" fill="oklch(0.25 0 0)" />
+        <circle cx="170" cy="58" r="12" fill="oklch(0.55 0.18 250 / 0.3)" />
+        <path d="M166 53 L176 58 L166 63 Z" fill="oklch(0.55 0.18 250)" />
+        <text x="145" y="95" fill="oklch(0.5 0 0)" fontSize="8" fontFamily="sans-serif">Videos</text>
+      </motion.g>
+      <motion.g
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+      >
+        {/* Audio card */}
+        <rect x="230" y="30" width="80" height="70" rx="8" fill="oklch(0.18 0 0)" stroke="oklch(0.25 0 0)" />
+        <rect x="238" y="38" width="64" height="40" rx="4" fill="oklch(0.25 0 0)" />
+        {/* Waveform */}
+        <path d="M248 58 L253 50 L258 66 L263 48 L268 70 L273 52 L278 58 L283 54 L288 62 L293 56"
+          stroke="oklch(0.55 0.18 250)" strokeWidth="2" fill="none" />
+        <text x="248" y="95" fill="oklch(0.5 0 0)" fontSize="8" fontFamily="sans-serif">Audio</text>
       </motion.g>
       <motion.g
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.4 }}
       >
-        <rect
-          x="270"
-          y="70"
-          width="100"
-          height="80"
-          rx="8"
-          fill="oklch(0.18 0 0)"
-          stroke="oklch(0.92 0.16 125 / 0.5)"
-          strokeWidth="1"
-        />
-        <rect x="280" y="85" width="60" height="6" rx="3" fill="oklch(0.4 0 0)" />
-        <rect x="280" y="98" width="80" height="5" rx="2.5" fill="oklch(0.3 0 0)" />
-        <rect x="280" y="110" width="50" height="5" rx="2.5" fill="oklch(0.3 0 0)" />
-        {/* Processing indicator */}
-        <motion.circle
-          cx="350"
-          cy="135"
-          r="8"
-          fill="none"
-          stroke="oklch(0.92 0.16 125)"
-          strokeWidth="2"
-          strokeDasharray="25"
-          strokeDashoffset="0"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-          style={{ transformOrigin: "350px 135px" }}
-        />
+        {/* YouTube card */}
+        <rect x="330" y="30" width="50" height="70" rx="8" fill="oklch(0.18 0 0)" stroke="oklch(0.25 0 0)" />
+        <rect x="338" y="42" width="34" height="24" rx="4" fill="#FF0000" />
+        <path d="M350 50 L360 54 L350 58 Z" fill="white" />
+        <text x="332" y="95" fill="oklch(0.5 0 0)" fontSize="8" fontFamily="sans-serif">YouTube</text>
       </motion.g>
-      {/* Stats bar */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.6 }}>
-        <rect x="30" y="170" width="340" height="35" rx="6" fill="oklch(0.15 0 0)" />
-        <rect x="45" y="182" width="80" height="10" rx="5" fill="oklch(0.25 0 0)" />
-        <rect x="45" y="182" width="65" height="10" rx="5" fill="oklch(0.92 0.16 125)" />
-        <text x="140" y="191" fill="oklch(0.5 0 0)" fontSize="10" fontFamily="monospace">
-          87%
-        </text>
-        <rect x="180" y="182" width="80" height="10" rx="5" fill="oklch(0.25 0 0)" />
-        <rect x="180" y="182" width="72" height="10" rx="5" fill="oklch(0.92 0.16 125 / 0.7)" />
-        <text x="275" y="191" fill="oklch(0.5 0 0)" fontSize="10" fontFamily="monospace">
-          92%
-        </text>
+      {/* Processing visualization */}
+      <motion.g
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.6 }}
+      >
+        <rect x="80" y="130" width="240" height="60" rx="12" fill="oklch(0.15 0 0)" stroke="oklch(0.25 0 0)" />
+        <text x="95" y="150" fill="oklch(0.5 0 0)" fontSize="10" fontFamily="sans-serif">Processing your content...</text>
+        <rect x="95" y="162" width="210" height="12" rx="6" fill="oklch(0.25 0 0)" />
+        <motion.rect
+          x="95"
+          y="162"
+          width="0"
+          height="12"
+          rx="6"
+          fill="oklch(0.55 0.18 250)"
+          animate={{ width: [0, 180, 0] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
       </motion.g>
     </svg>
   )
 }
 
-function MultiChannelIllustration() {
+function KnowledgeBaseIllustration() {
   return (
     <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
       <rect width="400" height="225" fill="oklch(0.11 0 0)" />
-      {/* Center hub */}
+      {/* Central knowledge graph */}
       <motion.g
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.2 }}
       >
-        <circle cx="200" cy="112" r="35" fill="oklch(0.92 0.16 125)" />
-        <path d="M190 112 L195 105 L205 105 L210 112 L205 119 L195 119 Z" fill="oklch(0.08 0 0)" />
-        <circle cx="200" cy="112" r="8" fill="oklch(0.08 0 0)" />
+        <circle cx="200" cy="112" r="40" fill="oklch(0.55 0.18 250 / 0.2)" stroke="oklch(0.55 0.18 250)" strokeWidth="2" />
+        <text x="178" y="108" fill="oklch(0.55 0.18 250)" fontSize="10" fontFamily="sans-serif" fontWeight="bold">
+          Knowledge
+        </text>
+        <text x="190" y="122" fill="oklch(0.55 0.18 250)" fontSize="10" fontFamily="sans-serif" fontWeight="bold">
+          Base
+        </text>
       </motion.g>
       {/* Connection lines */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.4 }}>
-        <line
-          x1="165"
-          y1="112"
-          x2="80"
-          y2="60"
-          stroke="oklch(0.92 0.16 125 / 0.4)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
-        <line
-          x1="165"
-          y1="112"
-          x2="80"
-          y2="165"
-          stroke="oklch(0.92 0.16 125 / 0.4)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
-        <line
-          x1="235"
-          y1="112"
-          x2="320"
-          y2="60"
-          stroke="oklch(0.92 0.16 125 / 0.4)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
-        <line
-          x1="235"
-          y1="112"
-          x2="320"
-          y2="165"
-          stroke="oklch(0.92 0.16 125 / 0.4)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
-        <line
-          x1="200"
-          y1="77"
-          x2="200"
-          y2="35"
-          stroke="oklch(0.92 0.16 125 / 0.4)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
-        <line
-          x1="200"
-          y1="147"
-          x2="200"
-          y2="190"
-          stroke="oklch(0.92 0.16 125 / 0.4)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
+        <line x1="160" y1="112" x2="80" y2="60" stroke="oklch(0.55 0.18 250 / 0.4)" strokeWidth="2" strokeDasharray="4 4" />
+        <line x1="160" y1="112" x2="80" y2="165" stroke="oklch(0.55 0.18 250 / 0.4)" strokeWidth="2" strokeDasharray="4 4" />
+        <line x1="240" y1="112" x2="320" y2="60" stroke="oklch(0.55 0.18 250 / 0.4)" strokeWidth="2" strokeDasharray="4 4" />
+        <line x1="240" y1="112" x2="320" y2="165" stroke="oklch(0.55 0.18 250 / 0.4)" strokeWidth="2" strokeDasharray="4 4" />
       </motion.g>
-      {/* Channel nodes */}
+      {/* Surrounding nodes */}
       <motion.g
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4, delay: 0.5 }}
       >
-        {/* Email */}
-        <circle cx="80" cy="60" r="22" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
-        <rect x="68" y="52" width="24" height="16" rx="2" fill="none" stroke="oklch(0.5 0 0)" strokeWidth="1.5" />
-        <path d="M68 54 L80 62 L92 54" stroke="oklch(0.5 0 0)" strokeWidth="1.5" fill="none" />
+        <circle cx="80" cy="60" r="25" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
+        <text x="60" y="65" fill="oklch(0.5 0 0)" fontSize="9" fontFamily="sans-serif">PDFs</text>
       </motion.g>
       <motion.g
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4, delay: 0.6 }}
       >
-        {/* Chat */}
-        <circle cx="80" cy="165" r="22" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
-        <rect x="66" y="155" width="28" height="18" rx="4" fill="none" stroke="oklch(0.5 0 0)" strokeWidth="1.5" />
-        <circle cx="73" cy="164" r="2" fill="oklch(0.5 0 0)" />
-        <circle cx="80" cy="164" r="2" fill="oklch(0.5 0 0)" />
-        <circle cx="87" cy="164" r="2" fill="oklch(0.5 0 0)" />
+        <circle cx="80" cy="165" r="25" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
+        <text x="60" y="170" fill="oklch(0.5 0 0)" fontSize="9" fontFamily="sans-serif">Notes</text>
       </motion.g>
       <motion.g
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4, delay: 0.7 }}
       >
-        {/* Phone */}
-        <circle cx="320" cy="60" r="22" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
-        <rect x="310" y="48" width="20" height="28" rx="3" fill="none" stroke="oklch(0.5 0 0)" strokeWidth="1.5" />
-        <circle cx="320" cy="70" r="2" fill="oklch(0.5 0 0)" />
+        <circle cx="320" cy="60" r="25" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
+        <text x="300" y="65" fill="oklch(0.5 0 0)" fontSize="9" fontFamily="sans-serif">Videos</text>
       </motion.g>
       <motion.g
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4, delay: 0.8 }}
       >
-        {/* Social */}
-        <circle cx="320" cy="165" r="22" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
-        <circle cx="320" cy="165" r="10" fill="none" stroke="oklch(0.5 0 0)" strokeWidth="1.5" />
-        <circle cx="320" cy="165" r="3" fill="oklch(0.5 0 0)" />
+        <circle cx="320" cy="165" r="25" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
+        <text x="300" y="170" fill="oklch(0.5 0 0)" fontSize="9" fontFamily="sans-serif">Audio</text>
       </motion.g>
-      <motion.g
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4, delay: 0.9 }}
-      >
-        {/* Web */}
-        <circle cx="200" cy="35" r="22" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
-        <circle cx="200" cy="35" r="12" fill="none" stroke="oklch(0.5 0 0)" strokeWidth="1.5" />
-        <line x1="188" y1="35" x2="212" y2="35" stroke="oklch(0.5 0 0)" strokeWidth="1.5" />
-        <line x1="200" y1="23" x2="200" y2="47" stroke="oklch(0.5 0 0)" strokeWidth="1.5" />
-      </motion.g>
-      <motion.g
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4, delay: 1.0 }}
-      >
-        {/* SMS */}
-        <circle cx="200" cy="190" r="22" fill="oklch(0.18 0 0)" stroke="oklch(0.3 0 0)" strokeWidth="1" />
-        <rect x="190" y="180" width="20" height="20" rx="3" fill="none" stroke="oklch(0.5 0 0)" strokeWidth="1.5" />
-        <rect x="194" y="186" width="12" height="2" rx="1" fill="oklch(0.5 0 0)" />
-        <rect x="194" y="191" width="8" height="2" rx="1" fill="oklch(0.5 0 0)" />
-      </motion.g>
-      {/* Pulse effect on center */}
+      {/* Pulse effect */}
       <motion.circle
         cx="200"
         cy="112"
-        r="35"
+        r="40"
         fill="none"
-        stroke="oklch(0.92 0.16 125)"
+        stroke="oklch(0.55 0.18 250)"
         strokeWidth="2"
         initial={{ scale: 1, opacity: 0.5 }}
         animate={{ scale: 1.5, opacity: 0 }}
-        transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, ease: "easeOut" }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
       />
     </svg>
   )
@@ -315,19 +232,19 @@ function MultiChannelIllustration() {
 
 const demos = [
   {
-    title: "Live Chat Demo",
-    description: "See Electric handle real customer inquiries",
-    Illustration: LiveChatIllustration,
+    title: "Document Query Demo",
+    description: "See how AI extracts answers from your documents",
+    Illustration: DocumentQueryIllustration,
   },
   {
-    title: "Ticket Resolution",
-    description: "Watch AI resolve complex support tickets",
-    Illustration: TicketResolutionIllustration,
+    title: "Media Processing",
+    description: "Watch AI process images, videos, and audio",
+    Illustration: MediaProcessingIllustration,
   },
   {
-    title: "Multi-Channel Support",
-    description: "Seamless support across all channels",
-    Illustration: MultiChannelIllustration,
+    title: "Knowledge Base",
+    description: "Explore your connected knowledge graph",
+    Illustration: KnowledgeBaseIllustration,
   },
 ]
 
@@ -344,10 +261,10 @@ export function VideoGallery() {
           className="text-center mb-10 sm:mb-16"
         >
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-display mb-4">
-            See <span className="text-gradient-lime">Electric</span> in action
+            See <span className="text-gradient-blue">llmexpert.io</span> in action
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
-            Watch how AI transforms customer support experiences
+            Watch how AI transforms your content into a searchable knowledge base
           </p>
         </motion.div>
 

@@ -6,23 +6,25 @@ import { Star } from "lucide-react"
 const testimonials = [
   {
     quote:
-      "Electric cut our support ticket volume by 70%. Our team now focuses on complex issues while AI handles the rest.",
+      "llmexpert.io transformed how I manage my research. I can now query hundreds of papers instantly and find connections I never would have seen.",
     author: "Sarah Chen",
-    role: "Head of Support",
-    company: "TechFlow",
+    role: "Research Scientist",
+    company: "Stanford AI Lab",
     avatar: "/professional-woman-headshot.png",
   },
   {
-    quote: "Response times went from hours to seconds. Customer satisfaction scores have never been higher.",
+    quote:
+      "Finally, a way to make sense of all my video content. The YouTube integration alone saves me hours every week.",
     author: "Marcus Williams",
-    role: "Customer Success Director",
-    company: "Studio Nine",
+    role: "Content Creator",
+    company: "TechReview Pro",
     avatar: "/professional-man-headshot.png",
   },
   {
-    quote: "Finally, 24/7 support without the 24/7 staffing costs. Electric pays for itself within the first month.",
+    quote:
+      "Our team uses llmexpert.io for onboarding. New hires can query our entire documentation and get answers instantly.",
     author: "Emily Rodriguez",
-    role: "VP of Operations",
+    role: "VP of Engineering",
     company: "Launchpad",
     avatar: "/professional-woman-executive-headshot.png",
   },
@@ -41,9 +43,11 @@ export function Testimonials() {
           className="text-center mb-10 sm:mb-16"
         >
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-display mb-4">
-            Loved by <span className="text-gradient-lime">support teams</span>
+            Loved by <span className="text-gradient-blue">knowledge workers</span>
           </h2>
-          <p className="text-sm sm:text-base text-muted-foreground">Join thousands of teams already using Electric</p>
+          <p className="text-sm sm:text-base text-muted-foreground">
+            Join thousands already using llmexpert.io
+          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">

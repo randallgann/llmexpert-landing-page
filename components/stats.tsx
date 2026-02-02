@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion"
 
 const stats = [
-  { value: "70%", label: "reduction in ticket volume" },
+  { value: "10K+", label: "documents processed" },
   { value: "< 5s", label: "average response time" },
-  { value: "10K+", label: "support teams using Electric" },
+  { value: "99.9%", label: "uptime guaranteed" },
 ]
 
 export function Stats() {
@@ -24,7 +24,7 @@ export function Stats() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="text-center"
             >
-              <p className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gradient-lime mb-3">{stat.value}</p>
+              <p className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gradient-blue mb-3">{stat.value}</p>
               <p className="text-sm text-muted-foreground max-w-[200px] mx-auto">{stat.label}</p>
             </motion.div>
           ))}

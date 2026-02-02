@@ -1,11 +1,11 @@
 import Link from "next/link"
-import { Zap } from "lucide-react"
+import { Brain } from "lucide-react"
 
 const footerLinks = {
   Product: [
     { label: "Features", href: "#features" },
     { label: "Pricing", href: "#pricing" },
-    { label: "API Docs", href: "#docs" },
+    { label: "Contact", href: "#contact" },
   ],
   Company: [
     { label: "About", href: "#" },
@@ -25,12 +25,14 @@ export function Footer() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
           <div className="col-span-2 sm:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <Zap className="w-5 h-5 text-primary" />
-              <span className="font-bold text-foreground" style={{ letterSpacing: "-0.05em" }}>
-                Electric
+              <Brain className="w-5 h-5 text-primary" />
+              <span className="font-bold text-foreground" style={{ letterSpacing: "-0.02em" }}>
+                llmexpert.io
               </span>
             </Link>
-            <p className="text-xs sm:text-sm text-muted-foreground">AI customer support made simple.</p>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Create personalized AI assistants from your own content.
+            </p>
           </div>
 
           {/* Link columns */}
@@ -57,7 +59,7 @@ export function Footer() {
 
         <div className="mt-8 sm:mt-12 pt-4 sm:pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[10px] sm:text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Electric. All rights reserved.
+            &copy; {new Date().getFullYear()} llmexpert.io. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">

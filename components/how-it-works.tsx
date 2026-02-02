@@ -1,23 +1,23 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { Upload, Sparkles, MessageSquare } from "lucide-react"
+import { Upload, Sparkles, Search } from "lucide-react"
 
 const steps = [
   {
     icon: Upload,
-    title: "Connect",
-    description: "Import your knowledge base, FAQs, and past tickets. Electric learns your business instantly.",
+    title: "Upload",
+    description: "Import your documents, media files, and YouTube channels. Drag and drop or paste URLs - we handle the rest.",
   },
   {
     icon: Sparkles,
-    title: "Train",
-    description: "Our AI customizes responses to match your brand voice and support policies automatically.",
+    title: "Process",
+    description: "Our AI automatically indexes and understands your content, extracting key information and building connections.",
   },
   {
-    icon: MessageSquare,
-    title: "Deploy",
-    description: "Go live across chat, email, and social. AI handles inquiries 24/7 while you focus on growth.",
+    icon: Search,
+    title: "Query",
+    description: "Ask questions in natural language and get instant, accurate answers with source citations from your knowledge base.",
   },
 ]
 
@@ -34,9 +34,9 @@ export function HowItWorks() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
-            How it <span className="text-gradient-lime">works</span>
+            How it <span className="text-gradient-blue">works</span>
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">From setup to live support in three simple steps</p>
+          <p className="text-muted-foreground max-w-xl mx-auto">From upload to insights in three simple steps</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8 relative">
@@ -53,7 +53,7 @@ export function HowItWorks() {
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20">
                   <step.icon className="w-7 h-7 text-primary" />
                 </div>
-                <div className="absolute -top-2 -left-2 w-7 h-7 rounded-full bg-primary text-background flex items-center justify-center text-xs font-bold">
+                <div className="absolute -top-2 -left-2 w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
                   {index + 1}
                 </div>
               </div>

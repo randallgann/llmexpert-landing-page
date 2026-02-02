@@ -3,41 +3,76 @@
 import { motion, useReducedMotion } from "framer-motion"
 import { Check, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useConfig } from "@/hooks/use-config"
 
 const plans = [
   {
-    name: "Free",
-    price: "$0",
-    period: "forever",
-    description: "Perfect for trying things out",
-    features: ["1,000 conversations/month", "Basic AI responses", "Email support", "Community access"],
+    name: "Basic",
+    price: "$9.99",
+    period: "/month",
+    description: "Perfect for personal use",
+    features: [
+      "50 documents",
+      "100 queries/month",
+      "PDF, Word, text files",
+      "Basic image analysis",
+      "Email support",
+    ],
     cta: "Get Started",
     featured: false,
   },
   {
-    name: "Pro",
-    price: "$49",
+    name: "Premium",
+    price: "$19.99",
     period: "/month",
-    description: "For growing support teams",
+    description: "For power users and small teams",
     features: [
-      "Unlimited conversations",
-      "Advanced AI training",
-      "Multi-channel support",
+      "500 documents",
+      "Unlimited queries",
+      "All file types supported",
+      "Audio & video processing",
+      "YouTube channel import",
       "Priority support",
       "API access",
-      "Custom integrations",
     ],
     cta: "Start Free Trial",
     featured: true,
+  },
+  {
+    name: "Enterprise",
+    price: "$29.99",
+    period: "/month",
+    description: "For organizations and teams",
+    features: [
+      "Unlimited documents",
+      "Unlimited queries",
+      "All Premium features",
+      "Custom integrations",
+      "Dedicated support",
+      "SLA guarantee",
+      "Team collaboration",
+      "Advanced analytics",
+    ],
+    cta: "Contact Sales",
+    featured: false,
   },
 ]
 
 export function Pricing() {
   const shouldReduceMotion = useReducedMotion()
+  const { config } = useConfig()
+
+  const handleCTA = (planName: string) => {
+    if (planName === "Enterprise") {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+    } else if (config?.signupUrl) {
+      window.location.href = config.signupUrl
+    }
+  }
 
   return (
     <section id="pricing" className="relative py-16 sm:py-24 lg:py-32">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -46,12 +81,12 @@ export function Pricing() {
           className="text-center mb-10 sm:mb-16"
         >
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-display mb-4">
-            <span className="text-gradient-lime">Simple</span> pricing
+            <span className="text-gradient-blue">Simple</span> pricing
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">No hidden fees. Cancel anytime.</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
@@ -89,7 +124,13 @@ export function Pricing() {
                 ))}
               </ul>
 
-              <Button variant={plan.featured ? "default" : "outline"} size="lg" rounded="full" className="w-full gap-2">
+              <Button
+                variant={plan.featured ? "default" : "outline"}
+                size="lg"
+                rounded="full"
+                className="w-full gap-2"
+                onClick={() => handleCTA(plan.name)}
+              >
                 {plan.cta}
                 <ArrowRight className="w-4 h-4" />
               </Button>
