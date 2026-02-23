@@ -144,10 +144,10 @@ function MediaProcessingIllustration() {
         <motion.rect
           x="95"
           y="162"
-          width="0"
           height="12"
           rx="6"
           fill="oklch(0.55 0.18 250)"
+          initial={{ width: 0 }}
           animate={{ width: [0, 180, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -242,8 +242,8 @@ const demos = [
     Illustration: MediaProcessingIllustration,
   },
   {
-    title: "Knowledge Base",
-    description: "Explore your connected knowledge graph",
+    title: "Chat Widget",
+    description: "See your chat widget answering visitor questions",
     Illustration: KnowledgeBaseIllustration,
   },
 ]
@@ -264,7 +264,7 @@ export function VideoGallery() {
             See <span className="text-gradient-blue">llmexpert.io</span> in action
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
-            Watch how AI transforms your content into a searchable knowledge base
+            See how the chat widget answers visitor questions from your own content
           </p>
         </motion.div>
 
