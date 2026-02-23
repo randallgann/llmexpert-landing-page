@@ -3,8 +3,8 @@
 import { motion, useReducedMotion } from "framer-motion"
 
 const stats = [
-  { value: "10K+", label: "documents processed" },
-  { value: "< 5s", label: "average response time" },
+  { value: "500+", label: "websites powered by LLMExpert" },
+  { value: "2M+", label: "visitor questions answered" },
   { value: "99.9%", label: "uptime guaranteed" },
 ]
 
