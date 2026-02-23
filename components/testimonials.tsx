@@ -6,25 +6,25 @@ import { Star } from "lucide-react"
 const testimonials = [
   {
     quote:
-      "llmexpert.io transformed how I manage my research. I can now query hundreds of papers instantly and find connections I never would have seen.",
+      "I added the chat bubble to my Shopify store in 20 minutes. Now customers get instant answers about sizing and shipping — my support inbox is half what it was.",
     author: "Sarah Chen",
-    role: "Research Scientist",
-    company: "Stanford AI Lab",
+    role: "E-Commerce Owner",
+    company: "Bloom & Thread",
     avatar: "/professional-woman-headshot.png",
   },
   {
     quote:
-      "Finally, a way to make sense of all my video content. The YouTube integration alone saves me hours every week.",
+      "Our docs site used to get the same 10 questions over and over in GitHub issues. The LLMExpert widget answers them instantly now. New contributors actually find what they need.",
     author: "Marcus Williams",
-    role: "Content Creator",
-    company: "TechReview Pro",
+    role: "Open Source Maintainer",
+    company: "Flowstate UI",
     avatar: "/professional-man-headshot.png",
   },
   {
     quote:
-      "Our team uses llmexpert.io for onboarding. New hires can query our entire documentation and get answers instantly.",
+      "We embedded it on our help center and ticket volume dropped 40% in the first month. It answers from our actual knowledge base — not generic ChatGPT responses.",
     author: "Emily Rodriguez",
-    role: "VP of Engineering",
+    role: "Head of Customer Success",
     company: "Launchpad",
     avatar: "/professional-woman-executive-headshot.png",
   },
@@ -43,10 +43,10 @@ export function Testimonials() {
           className="text-center mb-10 sm:mb-16"
         >
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-display mb-4">
-            Loved by <span className="text-gradient-blue">knowledge workers</span>
+            Loved by <span className="text-gradient-blue">website owners</span>
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Join thousands already using llmexpert.io
+            See why website owners trust LLMExpert to answer their visitors' questions
           </p>
         </motion.div>
 
