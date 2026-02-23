@@ -1,23 +1,26 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { Upload, Sparkles, Search } from "lucide-react"
+import { Upload, Paintbrush, Code } from "lucide-react"
 
 const steps = [
   {
     icon: Upload,
-    title: "Upload",
-    description: "Import your documents, media files, and YouTube channels. Drag and drop or paste URLs - we handle the rest.",
+    title: "Upload Your Content",
+    description:
+      "Add your docs, FAQs, and product pages to a Qdrant collection. Paste URLs or upload files directly — your content becomes the knowledge base for the chat widget.",
   },
   {
-    icon: Sparkles,
-    title: "Process",
-    description: "Our AI automatically indexes and understands your content, extracting key information and building connections.",
+    icon: Paintbrush,
+    title: "Customize Your Widget",
+    description:
+      "Set the bubble color, logo, greeting message, and conversation behavior to match your brand. Preview changes in real time — no design experience needed.",
   },
   {
-    icon: Search,
-    title: "Query",
-    description: "Ask questions in natural language and get instant, accurate answers with source citations from your knowledge base.",
+    icon: Code,
+    title: "Embed on Your Site",
+    description:
+      "Copy one script tag and paste it before your closing </body> tag. The chat bubble goes live immediately on any website or CMS.",
   },
 ]
 
@@ -36,7 +39,7 @@ export function HowItWorks() {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
             How it <span className="text-gradient-blue">works</span>
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">From upload to insights in three simple steps</p>
+          <p className="text-muted-foreground max-w-xl mx-auto">Go from content to live chat widget in minutes</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8 relative">
