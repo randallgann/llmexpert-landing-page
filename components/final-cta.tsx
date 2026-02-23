@@ -32,10 +32,10 @@ export function FinalCTA() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-display mb-6 text-foreground">
-              Ready to build your personal AI knowledge base?
+              Add AI chat to your site today
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-              Start free with 10 documents. No credit card required.
+              Start free — no developer needed, no credit card required. Your chat bubble goes live in minutes.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="xl" rounded="full" className="gap-2 min-w-[200px]" onClick={handleGetStarted}>

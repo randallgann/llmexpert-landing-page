@@ -7,54 +7,56 @@ import { useConfig } from "@/hooks/use-config"
 
 const plans = [
   {
-    name: "Basic",
-    price: "$9.99",
+    name: "Free",
+    price: "$0",
     period: "/month",
-    description: "Perfect for personal use",
+    description: "Get started with a single site",
     features: [
-      "50 documents",
-      "100 queries/month",
-      "PDF, Word, text files",
-      "Basic image analysis",
-      "Email support",
+      "1 website",
+      "100 conversations/month",
+      "1 content collection",
+      "Community support",
+      "LLMExpert branding",
     ],
-    cta: "Get Started",
+    cta: "Start Free",
     featured: false,
+    contactUs: false,
   },
   {
-    name: "Premium",
-    price: "$19.99",
+    name: "Pro",
+    price: "$29",
     period: "/month",
-    description: "For power users and small teams",
+    description: "For growing sites with real traffic",
     features: [
-      "500 documents",
-      "Unlimited queries",
-      "All file types supported",
-      "Audio & video processing",
-      "YouTube channel import",
-      "Priority support",
+      "Up to 5 websites",
+      "Unlimited conversations",
+      "Multiple content collections",
+      "Custom widget branding",
+      "Visitor analytics",
+      "Email support",
       "API access",
     ],
     cta: "Start Free Trial",
     featured: true,
+    contactUs: false,
   },
   {
     name: "Enterprise",
-    price: "$29.99",
-    period: "/month",
-    description: "For organizations and teams",
+    price: "Contact Us",
+    period: "",
+    description: "Custom plans for large teams",
     features: [
-      "Unlimited documents",
-      "Unlimited queries",
-      "All Premium features",
+      "Unlimited websites",
+      "Unlimited conversations",
+      "Dedicated infrastructure",
       "Custom integrations",
-      "Dedicated support",
       "SLA guarantee",
-      "Team collaboration",
-      "Advanced analytics",
+      "Dedicated support",
+      "SSO & team management",
     ],
     cta: "Contact Sales",
     featured: false,
+    contactUs: true,
   },
 ]
 
@@ -109,8 +111,14 @@ export function Pricing() {
               <div className="mb-4 sm:mb-6">
                 <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2">{plan.name}</h3>
                 <div className="flex items-baseline gap-1 mb-2">
-                  <span className="text-3xl sm:text-4xl font-bold text-foreground">{plan.price}</span>
-                  <span className="text-muted-foreground text-xs sm:text-sm">{plan.period}</span>
+                  {plan.contactUs ? (
+                    <span className="text-xl sm:text-2xl font-semibold text-foreground">{plan.price}</span>
+                  ) : (
+                    <>
+                      <span className="text-3xl sm:text-4xl font-bold text-foreground">{plan.price}</span>
+                      <span className="text-muted-foreground text-xs sm:text-sm">{plan.period}</span>
+                    </>
+                  )}
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground">{plan.description}</p>
               </div>

@@ -95,11 +95,10 @@ export function Contact() {
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
-            Get in <span className="text-gradient-blue">touch</span>
+            Talk to <span className="text-gradient-blue">sales</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Have questions or want to learn more? Reach out to our team and we&apos;ll get back to you as soon as
-            possible.
+            Questions about Enterprise plans, custom integrations, or volume pricing? Our team is here to help.
           </p>
         </motion.div>
 

@@ -5,34 +5,34 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const faqs = [
   {
-    question: "What file types can I upload?",
+    question: "How does the chat widget get answers from my content?",
     answer:
-      "llmexpert.io supports a wide range of file types including PDF, Word documents (DOC, DOCX), text files, images (JPEG, PNG, GIF), audio files (MP3, WAV, M4A), video files (MP4, MOV, AVI), and YouTube channels/videos. Our AI processes and indexes content from all these formats.",
+      "The widget uses retrieval-augmented generation (RAG). When a visitor asks a question, it searches your uploaded content — docs, FAQs, product pages — and generates an answer grounded in those sources. It never makes things up from general AI training data.",
   },
   {
-    question: "How is my data secured?",
+    question: "Will it slow down my website?",
     answer:
-      "Your data security is our top priority. All uploads are encrypted in transit and at rest. We use industry-standard encryption protocols and never share your data with third parties. Your knowledge base is completely private and only accessible by you.",
+      "No. The chat bubble loads asynchronously via a single lightweight script tag. It has no effect on your page's initial load time or Core Web Vitals scores.",
   },
   {
-    question: "Can I integrate with other tools?",
+    question: "Can I control how it looks on my site?",
     answer:
-      "Yes! Premium and Enterprise plans include API access for custom integrations. You can connect llmexpert.io to your existing workflows, applications, and services. We also offer webhooks for real-time notifications.",
+      "Yes. You can set the widget's colors, icon, position, and greeting message to match your brand. No design skills required — changes apply instantly from your dashboard.",
   },
   {
-    question: "How accurate are the AI responses?",
+    question: "What if the AI gives a wrong answer?",
     answer:
-      "Our AI provides highly accurate responses based on your uploaded content. It cites sources so you can verify answers. The accuracy depends on the quality and completeness of your knowledge base - the more relevant content you add, the better the responses.",
+      "The widget only answers from content you've explicitly added. It won't speculate outside that scope. You can review conversation logs in your analytics dashboard and update content to improve accuracy over time.",
   },
   {
-    question: "What happens if I exceed my plan limits?",
+    question: "How do I add it to my site?",
     answer:
-      "If you approach your document or query limits, we'll notify you in advance. You can upgrade your plan at any time to increase your limits. We never delete your content - you just won't be able to add more until you upgrade or a new billing cycle begins.",
+      "Copy one script tag from your dashboard and paste it before the closing </body> tag on your site. Works with any platform — WordPress, Webflow, Shopify, custom HTML — no developer needed.",
   },
   {
-    question: "Can I import YouTube channels?",
+    question: "What happens when I hit my plan's conversation limit?",
     answer:
-      "Yes! With Premium and Enterprise plans, you can import entire YouTube channels or individual videos. Our AI transcribes the audio and indexes the content, making it searchable alongside your other documents.",
+      "The widget stays visible but new conversations pause until your next billing cycle or until you upgrade. We notify you by email before you reach your limit so there's no surprise downtime.",
   },
 ]
 
@@ -51,7 +51,7 @@ export function FAQ() {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
             Frequently asked <span className="text-gradient-blue">questions</span>
           </h2>
-          <p className="text-muted-foreground">Everything you need to know about llmexpert.io</p>
+          <p className="text-muted-foreground">Common questions from website owners adding an AI chat widget</p>
         </motion.div>
 
         <motion.div

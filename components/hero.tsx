@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight, FileText, Image, Video, Youtube, Headphones } from "lucide-react"
+import { ArrowRight, MessageSquare, Paintbrush, Code, BarChart3 } from "lucide-react"
 import { motion, useReducedMotion } from "framer-motion"
 import { useConfig } from "@/hooks/use-config"
 
@@ -14,11 +14,10 @@ const trustedLogos = [
 ]
 
 const contentTypes = [
-  { icon: FileText, label: "Documents", color: "text-blue-400" },
-  { icon: Image, label: "Images", color: "text-purple-400" },
-  { icon: Video, label: "Videos", color: "text-red-400" },
-  { icon: Youtube, label: "YouTube", color: "text-red-500" },
-  { icon: Headphones, label: "Audio", color: "text-green-400" },
+  { icon: MessageSquare, label: "Instant Answers", color: "text-blue-400" },
+  { icon: Paintbrush, label: "Fully Branded", color: "text-purple-400" },
+  { icon: Code, label: "Easy Embed", color: "text-green-400" },
+  { icon: BarChart3, label: "Analytics", color: "text-amber-400" },
 ]
 
 export function Hero() {
@@ -49,9 +48,9 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-display text-balance mb-6 leading-[1.1]"
           >
-            <span className="text-gradient-blue">Build Your Personal</span>
+            <span className="text-gradient-blue">AI chat</span>
             <br />
-            <span className="text-foreground">AI Assistant</span>
+            <span className="text-foreground">for your site</span>
           </motion.h1>
 
           <motion.p
@@ -60,8 +59,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto mb-8 text-pretty leading-relaxed px-2"
           >
-            Upload documents, photos, audio, video and YouTube channels to create your own AI-powered knowledge base.
-            Query your content with natural language and get instant, accurate answers.
+            Embed an AI-powered chat widget on your website that answers visitor questions from your own content — docs, FAQs, product pages, and more.
           </motion.p>
 
           {/* Content type badges */}
@@ -102,7 +100,7 @@ export function Hero() {
             className="mb-6"
           >
             <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
-              Start with <span className="text-gradient-blue">10 free documents</span>
+              Start free, <span className="text-gradient-blue">no credit card required</span>
             </p>
             <p className="text-muted-foreground text-xs sm:text-sm">No credit card required</p>
           </motion.div>
@@ -114,7 +112,7 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-3"
           >
             <Button size="xl" rounded="full" className="gap-2 w-full sm:w-auto" onClick={handleGetStarted}>
-              Get Started Free
+              Start Free Trial
               <ArrowRight className="w-4 h-4" />
             </Button>
             <Button

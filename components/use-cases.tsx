@@ -1,150 +1,72 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { FileText, Image, Video, Youtube, Headphones, MessageSquare, Search, Clock } from "lucide-react"
+import { ShoppingCart, BookOpen, Headphones } from "lucide-react"
 
 const useCases = [
   {
-    category: "Documents",
-    question: "Want to query PDFs, Word docs, and text files with natural language?",
-    icon: FileText,
+    icon: ShoppingCart,
+    title: "E-Commerce Stores",
+    description:
+      "Answer product questions instantly. Help shoppers find the right size, check shipping policies, or get order help — without leaving your store.",
   },
   {
-    category: "Images",
-    question: "Need AI to understand and analyze your photos and screenshots?",
-    icon: Image,
+    icon: BookOpen,
+    title: "Documentation Sites",
+    description:
+      "Turn your docs into a searchable conversation. Visitors get instant, accurate answers from your actual documentation — no digging required.",
   },
   {
-    category: "Videos",
-    question: "Looking to extract insights from video recordings and presentations?",
-    icon: Video,
-  },
-  {
-    category: "YouTube",
-    question: "Want to import and search entire YouTube channels or playlists?",
-    icon: Youtube,
-  },
-  {
-    category: "Audio",
-    question: "Need to transcribe and search podcasts, meetings, and voice notes?",
     icon: Headphones,
-  },
-  {
-    category: "Conversations",
-    question: "Looking for an AI assistant that knows your personal knowledge base?",
-    icon: MessageSquare,
-  },
-  {
-    category: "Research",
-    question: "Want to find connections across all your content instantly?",
-    icon: Search,
-  },
-  {
-    category: "24/7 Access",
-    question: "Need instant answers from your knowledge base anytime, anywhere?",
-    icon: Clock,
+    title: "SaaS Help Centers",
+    description:
+      "Deflect support tickets before they're submitted. Let your knowledge base answer common questions 24/7 so your team handles only what matters.",
   },
 ]
-
-// Duplicate for seamless loop
-const allUseCases = [...useCases, ...useCases]
 
 export function UseCases() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section id="features" className="relative py-12 sm:py-20 overflow-hidden">
-      <div
-        className="absolute inset-0 -z-10 bg-primary/25"
-        style={{
-          maskImage: "radial-gradient(ellipse 55% 55%, rgb(0 0 0 / 0.75), transparent)",
-          WebkitMaskImage: "radial-gradient(ellipse 55% 55%, rgb(0 0 0 / 0.75), transparent)",
-        }}
-      >
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/grade.png')" }} />
-      </div>
-
-      <div className="text-center mb-8 sm:mb-12 px-4">
-        <motion.h2
+    <section id="features" className="relative py-24 lg:py-32 border-t border-border">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
           initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4"
+          className="text-center mb-16"
         >
-          What will you build?
-        </motion.h2>
-        <motion.p
-          initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto"
-        >
-          From documents to multimedia, llmexpert.io handles it all
-        </motion.p>
-      </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
+            See how <span className="text-gradient-blue">your site</span> can use it
+          </h2>
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Website owners across industries use LLMExpert to turn their content into instant, AI-powered answers for visitors
+          </p>
+        </motion.div>
 
-      <div className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-
-        {/* First row - scrolls left */}
-        <div className="mb-4">
-          <motion.div
-            initial={shouldReduceMotion ? {} : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="flex gap-3 sm:gap-4 animate-marquee"
-            style={{ width: "fit-content" }}
-          >
-            {allUseCases.map((useCase, i) => (
-              <UseCaseCard key={`row1-${i}`} useCase={useCase} />
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Second row - scrolls right (reversed) */}
-        <div>
-          <motion.div
-            initial={shouldReduceMotion ? {} : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="flex gap-3 sm:gap-4 animate-marquee"
-            style={{
-              width: "fit-content",
-              animationDirection: "reverse",
-              animationDuration: "70s",
-            }}
-          >
-            {[...allUseCases].reverse().map((useCase, i) => (
-              <UseCaseCard key={`row2-${i}`} useCase={useCase} />
-            ))}
-          </motion.div>
+        <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-8">
+          {useCases.map((useCase, index) => (
+            <motion.div
+              key={useCase.title}
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="group relative p-6 bg-card border border-border rounded-xl transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_30px_-5px] hover:shadow-primary/20 hover:-translate-y-1"
+            >
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 mb-4 group-hover:bg-primary/20 transition-colors">
+                <useCase.icon className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                {useCase.title}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {useCase.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
-  )
-}
-
-function UseCaseCard({ useCase }: { useCase: (typeof useCases)[0] }) {
-  const Icon = useCase.icon
-
-  return (
-    <div className="group relative flex-shrink-0 w-64 sm:w-80 p-4 sm:p-5 bg-card border border-border rounded-xl transition-all duration-300 cursor-pointer hover:border-primary/50 hover:bg-card/80 hover:shadow-[0_0_30px_-5px] hover:shadow-primary/20 hover:-translate-y-1 overflow-hidden">
-      {/* Subtle inner gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
-
-      {/* Icon and category row */}
-      <div className="relative flex items-center gap-2 mb-2 sm:mb-3">
-        <div className="p-1.5 rounded-md bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
-          <Icon className="w-4 h-4" />
-        </div>
-        <span className="text-xs font-semibold text-primary uppercase tracking-wider">{useCase.category}</span>
-      </div>
-      <p className="relative text-xs sm:text-sm text-foreground leading-relaxed group-hover:text-foreground/90">
-        {useCase.question}
-      </p>
-    </div>
   )
 }

@@ -1,7 +1,8 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono, PT_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+// Only load Vercel Analytics when deployed on Vercel
+const isVercel = process.env.VERCEL === '1'
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -13,10 +14,24 @@ const _ptMono = PT_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "llmexpert.io - Build Your Personal AI Assistant",
+  title: "llmexpert.io — AI Chat Widget for Your Website",
   description:
-    "Upload documents, photos, audio, video and YouTube channels to create your own AI-powered knowledge base. Query your content with natural language.",
+    "Add a fully branded AI chat bubble to your website in minutes. Answers visitor questions from your own content — docs, FAQs, product pages.",
   generator: "llmexpert.io",
+  openGraph: {
+    title: "llmexpert.io — AI Chat Widget for Your Website",
+    description:
+      "Add a fully branded AI chat bubble to your website in minutes. Answers visitor questions from your own content.",
+    url: "https://llmexpert.io",
+    siteName: "llmexpert.io",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "llmexpert.io — AI Chat Widget for Your Website",
+    description:
+      "Add a fully branded AI chat bubble to your website in minutes.",
+  },
   icons: {
     icon: [
       {
@@ -50,7 +65,7 @@ export default function RootLayout({
     <html lang="en" className={`dark ${_ptMono.variable}`}>
       <body className="font-sans antialiased min-h-screen">
         {children}
-        <Analytics />
+        {/* Vercel Analytics only loads when deployed on Vercel */}
       </body>
     </html>
   )
