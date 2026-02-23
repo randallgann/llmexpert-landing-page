@@ -10,7 +10,7 @@ import { useConfig } from "@/hooks/use-config"
 const navLinks = [
   { href: "#features", label: "Features" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#contact", label: "Contact" },
+  { href: "#how-it-works", label: "How It Works" },
 ]
 
 export function Navbar() {
@@ -73,7 +73,7 @@ export function Navbar() {
               Log in
             </Button>
             <Button size="sm" rounded="full" className="gap-1.5" onClick={handleSignup}>
-              Get Started
+              Start Free Trial
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
           </div>
@@ -163,7 +163,7 @@ export function Navbar() {
                     handleSignup()
                   }}
                 >
-                  Get Started
+                  Start Free Trial
                 </Button>
               </div>
             </motion.div>
