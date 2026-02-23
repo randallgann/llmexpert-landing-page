@@ -5,12 +5,12 @@ const footerLinks = {
   Product: [
     { label: "Features", href: "#features" },
     { label: "Pricing", href: "#pricing" },
-    { label: "Contact", href: "#contact" },
+    { label: "How It Works", href: "#how-it-works" },
   ],
-  Company: [
-    { label: "About", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "Careers", href: "#" },
+  Resources: [
+    { label: "Documentation", href: "#" },
+    { label: "Changelog", href: "#" },
+    { label: "Contact", href: "#contact" },
   ],
   Legal: [
     { label: "Privacy", href: "#" },
@@ -31,7 +31,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Create personalized AI assistants from your own content.
+              Embed an AI chat bubble on your website. Answers from your own content.
             </p>
           </div>
 
