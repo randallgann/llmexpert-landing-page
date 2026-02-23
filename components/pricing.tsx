@@ -20,30 +20,43 @@ const plans = [
     ],
     cta: "Start Free",
     featured: false,
-    contactUs: false,
   },
   {
-    name: "Pro",
+    name: "Starter",
     price: "$29",
     period: "/month",
     description: "For growing sites with real traffic",
     features: [
-      "Up to 5 websites",
+      "Up to 3 websites",
+      "1,000 conversations/month",
+      "3 content collections",
+      "Email support",
+      "Basic analytics",
+    ],
+    cta: "Start Free Trial",
+    featured: false,
+  },
+  {
+    name: "Pro",
+    price: "$79",
+    period: "/month",
+    description: "For teams that need full control",
+    features: [
+      "Up to 10 websites",
       "Unlimited conversations",
-      "Multiple content collections",
+      "Unlimited content collections",
       "Custom widget branding",
       "Visitor analytics",
-      "Email support",
+      "Priority support",
       "API access",
     ],
     cta: "Start Free Trial",
     featured: true,
-    contactUs: false,
   },
   {
-    name: "Enterprise",
-    price: "Contact Us",
-    period: "",
+    name: "Business",
+    price: "$199",
+    period: "/month",
     description: "Custom plans for large teams",
     features: [
       "Unlimited websites",
@@ -52,11 +65,10 @@ const plans = [
       "Custom integrations",
       "SLA guarantee",
       "Dedicated support",
-      "SSO & team management",
+      "SSO and team management",
     ],
     cta: "Contact Sales",
     featured: false,
-    contactUs: true,
   },
 ]
 
@@ -65,7 +77,7 @@ export function Pricing() {
   const { config } = useConfig()
 
   const handleCTA = (planName: string) => {
-    if (planName === "Enterprise") {
+    if (planName === "Business") {
       document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
     } else if (config?.signupUrl) {
       window.location.href = config.signupUrl
@@ -88,7 +100,7 @@ export function Pricing() {
           <p className="text-sm sm:text-base text-muted-foreground">No hidden fees. Cancel anytime.</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
@@ -111,14 +123,8 @@ export function Pricing() {
               <div className="mb-4 sm:mb-6">
                 <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2">{plan.name}</h3>
                 <div className="flex items-baseline gap-1 mb-2">
-                  {plan.contactUs ? (
-                    <span className="text-xl sm:text-2xl font-semibold text-foreground">{plan.price}</span>
-                  ) : (
-                    <>
-                      <span className="text-3xl sm:text-4xl font-bold text-foreground">{plan.price}</span>
-                      <span className="text-muted-foreground text-xs sm:text-sm">{plan.period}</span>
-                    </>
-                  )}
+                  <span className="text-3xl sm:text-4xl font-bold text-foreground">{plan.price}</span>
+                  <span className="text-muted-foreground text-xs sm:text-sm">{plan.period}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground">{plan.description}</p>
               </div>
