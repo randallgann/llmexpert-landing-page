@@ -1,32 +1,26 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { Brain, Paintbrush, BarChart3, Layers } from "lucide-react"
+import { ShoppingCart, BookOpen, Headphones } from "lucide-react"
 
-const features = [
+const useCases = [
   {
-    icon: Brain,
-    title: "RAG-Powered Answers",
+    icon: ShoppingCart,
+    title: "E-Commerce Stores",
     description:
-      "Every answer is pulled from your own content — not generic AI. Visitors get accurate, sourced responses based on the docs and pages you've published.",
+      "Answer product questions instantly. Help shoppers find the right size, check shipping policies, or get order help — without leaving your store.",
   },
   {
-    icon: Paintbrush,
-    title: "Customizable Branding",
+    icon: BookOpen,
+    title: "Documentation Sites",
     description:
-      "Match the widget to your site's look and feel. Set colors, logo, and greeting message to create a seamless experience for your visitors.",
+      "Turn your docs into a searchable conversation. Visitors get instant, accurate answers from your actual documentation — no digging required.",
   },
   {
-    icon: BarChart3,
-    title: "Visitor Analytics",
+    icon: Headphones,
+    title: "SaaS Help Centers",
     description:
-      "See exactly what your visitors are asking. Spot knowledge gaps, improve your content, and understand what questions drive your audience.",
-  },
-  {
-    icon: Layers,
-    title: "Multi-Collection Support",
-    description:
-      "Segment your content by topic, product, or audience. Serve different knowledge bases from a single widget or across multiple sites.",
+      "Deflect support tickets before they're submitted. Let your knowledge base answer common questions 24/7 so your team handles only what matters.",
   },
 ]
 
@@ -43,18 +37,17 @@ export function UseCases() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
-            Everything your site needs to{" "}
-            <span className="text-gradient-blue">answer visitors</span>
+            See how <span className="text-gradient-blue">your site</span> can use it
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Built for website owners who want real answers from their own content, not generic chatbot responses
+            Website owners across industries use LLMExpert to turn their content into instant, AI-powered answers for visitors
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, index) => (
+        <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-8">
+          {useCases.map((useCase, index) => (
             <motion.div
-              key={feature.title}
+              key={useCase.title}
               initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -62,13 +55,13 @@ export function UseCases() {
               className="group relative p-6 bg-card border border-border rounded-xl transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_30px_-5px] hover:shadow-primary/20 hover:-translate-y-1"
             >
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 mb-4 group-hover:bg-primary/20 transition-colors">
-                <feature.icon className="w-6 h-6 text-primary" />
+                <useCase.icon className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">
-                {feature.title}
+                {useCase.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                {feature.description}
+                {useCase.description}
               </p>
             </motion.div>
           ))}
