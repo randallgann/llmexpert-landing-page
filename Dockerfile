@@ -36,6 +36,7 @@ RUN chmod +x /docker-entrypoint.sh
 # Set default environment variables
 ENV API_URL="http://api-service:3001"
 ENV CORS_ORIGIN="*"
+ENV CLOUD_FUNCTION_URL="https://placeholder.run.app"
 
 # Use our custom entrypoint script
 ENTRYPOINT ["/docker-entrypoint.sh"]

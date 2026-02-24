@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Send, CheckCircle, AlertCircle } from "lucide-react"
+import { buildApiUrl } from "@/lib/get-api-url"
+import { API_CONTACT_PATH } from "@/lib/config"
 
 interface FormStatus {
   type: "success" | "error" | null
@@ -59,30 +61,48 @@ export function Contact() {
       return
     }
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-
-    // Show success message
-    setFormStatus({
-      type: "success",
-      message: "Thank you! Your message has been sent. We'll get back to you soon.",
-    })
-
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    })
-    setIsSubmitting(false)
-
-    // Clear success message after a few seconds
-    setTimeout(() => {
-      setFormStatus({
-        type: null,
-        message: "",
+    try {
+      const response = await fetch(buildApiUrl(API_CONTACT_PATH), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
       })
-    }, 5000)
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => null)
+        throw new Error(
+          errorData?.message || `Request failed (${response.status})`
+        )
+      }
+
+      setFormStatus({
+        type: "success",
+        message: "Thank you! Your message has been sent. We'll get back to you soon.",
+      })
+
+      setFormData({ name: "", email: "", message: "" })
+
+      // Clear success message after a few seconds
+      setTimeout(() => {
+        setFormStatus({
+          type: null,
+          message: "",
+        })
+      }, 5000)
+    } catch (err) {
+      setFormStatus({
+        type: "error",
+        message: err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again later.",
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (

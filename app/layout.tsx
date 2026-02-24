@@ -25,12 +25,21 @@ export const metadata: Metadata = {
     url: "https://llmexpert.io",
     siteName: "llmexpert.io",
     type: "website",
+    images: [
+      {
+        url: "https://llmexpert.io/og.png",
+        width: 1200,
+        height: 630,
+        alt: "llmexpert.io — AI Chat Widget for Your Website",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "llmexpert.io — AI Chat Widget for Your Website",
     description:
       "Add a fully branded AI chat bubble to your website in minutes.",
+    images: ["https://llmexpert.io/og.png"],
   },
   icons: {
     icon: [

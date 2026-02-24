@@ -8,13 +8,13 @@ const footerLinks = {
     { label: "How It Works", href: "#how-it-works" },
   ],
   Resources: [
-    { label: "Documentation", href: "#" },
-    { label: "Changelog", href: "#" },
+    { label: "Documentation", href: "/docs" },
+    { label: "Changelog", href: "/changelog" },
     { label: "Contact", href: "#contact" },
   ],
   Legal: [
-    { label: "Privacy", href: "#" },
-    { label: "Terms", href: "#" },
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
   ],
 }
 
