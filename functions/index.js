@@ -6,11 +6,17 @@ import { Resend } from 'resend';
 
 // Initialize at module scope — reused across invocations (not re-created per request)
 const resend = new Resend(process.env.RESEND_API_KEY);
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://llmexpert.io';
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGIN || 'https://llmexpert.io')
+  .split(',')
+  .map(o => o.trim());
 
 export const contact = async (req, res) => {
+  // Dynamic origin matching — HTTP spec only allows one value in Access-Control-Allow-Origin
+  const origin = req.headers.origin;
+  const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+
   // CORS headers on every response — function owns CORS, nginx does NOT duplicate these
-  res.set('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+  res.set('Access-Control-Allow-Origin', allowedOrigin);
   res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.set('Access-Control-Allow-Headers', 'Content-Type');
   res.set('Access-Control-Max-Age', '3600');
