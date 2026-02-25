@@ -18,7 +18,7 @@ const plans = [
       "Community support",
       "LLMExpert branding",
     ],
-    cta: "Start Free",
+    cta: "Get Early Access",
     featured: false,
   },
   {
@@ -33,7 +33,7 @@ const plans = [
       "Email support",
       "Basic analytics",
     ],
-    cta: "Start Free Trial",
+    cta: "Get Early Access",
     featured: false,
   },
   {
@@ -50,7 +50,7 @@ const plans = [
       "Priority support",
       "API access",
     ],
-    cta: "Start Free Trial",
+    cta: "Get Early Access",
     featured: true,
   },
   {

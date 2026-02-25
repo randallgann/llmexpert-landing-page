@@ -32,14 +32,14 @@ export function FinalCTA() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-display mb-6 text-foreground">
-              Add AI chat to your site today
+              Be a founding customer
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-              Start free — no developer needed, no credit card required. Your chat bubble goes live in minutes.
+              LLMExpert is in early access. Join now to get free access, direct founder support, and help shape the product.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="xl" rounded="full" className="gap-2 min-w-[200px]" onClick={handleGetStarted}>
-                Get Started Free
+                Get Early Access
                 <ArrowRight className="w-4 h-4" />
               </Button>
               <Button

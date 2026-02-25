@@ -73,7 +73,7 @@ export function Navbar() {
               Log in
             </Button>
             <Button size="sm" rounded="full" className="gap-1.5" onClick={handleSignup}>
-              Start Free Trial
+              Get Early Access
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
           </div>
@@ -163,7 +163,7 @@ export function Navbar() {
                     handleSignup()
                   }}
                 >
-                  Start Free Trial
+                  Get Early Access
                 </Button>
               </div>
             </motion.div>
