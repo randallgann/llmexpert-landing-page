@@ -92,9 +92,9 @@ export function Hero() {
             className="mb-6"
           >
             <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
-              Start free, <span className="text-gradient-blue">no credit card required</span>
+              Now in <span className="text-gradient-blue">early access</span>
             </p>
-            <p className="text-muted-foreground text-xs sm:text-sm">No credit card required</p>
+            <p className="text-muted-foreground text-xs sm:text-sm">Be among the first to add AI chat to your site — free during early access</p>
           </motion.div>
 
           <motion.div
@@ -104,7 +104,7 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-3"
           >
             <Button size="xl" rounded="full" className="gap-2 w-full sm:w-auto" onClick={handleGetStarted}>
-              Start Free Trial
+              Get Early Access
               <ArrowRight className="w-4 h-4" />
             </Button>
             <Button
