@@ -5,14 +5,6 @@ import { ArrowRight, MessageSquare, Paintbrush, Code, BarChart3 } from "lucide-r
 import { motion, useReducedMotion } from "framer-motion"
 import { useConfig } from "@/hooks/use-config"
 
-const trustedLogos = [
-  { name: "TechCrunch", text: "TechCrunch" },
-  { name: "Forbes", text: "Forbes" },
-  { name: "Wired", text: "WIRED" },
-  { name: "The Verge", text: "The Verge" },
-  { name: "Product Hunt", text: "Product Hunt" },
-]
-
 const contentTypes = [
   { icon: MessageSquare, label: "Instant Answers", color: "text-blue-400" },
   { icon: Paintbrush, label: "Fully Branded", color: "text-purple-400" },
@@ -40,7 +32,7 @@ export function Hero() {
       {/* Hero glow effect */}
       <div className="absolute inset-0 hero-glow pointer-events-none" />
 
-      <div className="flex-1 flex items-center justify-center pt-28 lg:pt-32 pb-40 sm:pb-32">
+      <div className="flex-1 flex items-center justify-center pt-28 lg:pt-32 pb-16 sm:pb-20">
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.h1
             initial={shouldReduceMotion ? {} : fadeUp.initial}
@@ -128,29 +120,6 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
-
-      <motion.div
-        initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        className="absolute bottom-0 left-0 right-0 py-6 sm:py-8 border-t border-border/30 bg-background/80 backdrop-blur-sm"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs sm:text-sm text-muted-foreground/60 mb-4 sm:mb-6 text-center">
-            Trusted by innovative teams worldwide
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-12 gap-y-3 sm:gap-y-4">
-            {trustedLogos.map((logo) => (
-              <span
-                key={logo.name}
-                className="text-base sm:text-lg md:text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground/80 transition-colors"
-              >
-                {logo.text}
-              </span>
-            ))}
-          </div>
-        </div>
-      </motion.div>
     </section>
   )
 }
