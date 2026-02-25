@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Send, CheckCircle, AlertCircle } from "lucide-react"
-import { buildApiUrl } from "@/lib/get-api-url"
 import { API_CONTACT_PATH } from "@/lib/config"
 
 interface FormStatus {
@@ -62,7 +61,7 @@ export function Contact() {
     }
 
     try {
-      const response = await fetch(buildApiUrl(API_CONTACT_PATH), {
+      const response = await fetch(API_CONTACT_PATH, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
