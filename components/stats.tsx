@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion"
 
 const stats = [
-  { value: "500+", label: "websites powered by LLMExpert" },
-  { value: "2M+", label: "visitor questions answered" },
-  { value: "99.9%", label: "uptime guaranteed" },
+  { value: "RAG-Powered", label: "Answers grounded in your actual content, not generic AI" },
+  { value: "5-Minute Setup", label: "Embed a single script tag -- works on any website" },
+  { value: "Fully Branded", label: "Customize colors, tone, and behavior to match your site" },
 ]
 
 export function Stats() {
@@ -14,6 +14,21 @@ export function Stats() {
   return (
     <section className="relative py-24 lg:py-32">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
+            Why <span className="text-gradient-blue">LLMExpert</span>
+          </h2>
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Real capabilities, not vanity metrics
+          </p>
+        </motion.div>
+
         <div className="grid md:grid-cols-3 gap-12 md:gap-8">
           {stats.map((stat, index) => (
             <motion.div
