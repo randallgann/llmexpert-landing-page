@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { getApiUrl, buildApiUrl } from '@/lib/get-api-url';
 import { API_AUTH_LOGIN_PATH, API_AUTH_SIGNUP_PATH, API_ADMIN_PATH } from '@/lib/config';
 
 interface Config {
@@ -15,6 +14,17 @@ interface UseConfigResult {
   config: Config | null;
   loading: boolean;
   error: string | null;
+}
+
+/** Detect API base URL from browser environment */
+function getApiUrl(): string {
+  if (typeof window === 'undefined') {
+    return process.env.NEXT_PUBLIC_API_URL || '';
+  }
+  if (window.location.hostname === 'localhost') {
+    return 'http://localhost:3001';
+  }
+  return `${window.location.origin}/api`;
 }
 
 /**
@@ -32,9 +42,9 @@ export function useConfig(): UseConfigResult {
 
       setConfig({
         apiServiceUrl,
-        loginUrl: buildApiUrl(API_AUTH_LOGIN_PATH),
-        signupUrl: buildApiUrl(API_AUTH_SIGNUP_PATH),
-        adminUrl: buildApiUrl(API_ADMIN_PATH),
+        loginUrl: `${apiServiceUrl}${API_AUTH_LOGIN_PATH}`,
+        signupUrl: `${apiServiceUrl}${API_AUTH_SIGNUP_PATH}`,
+        adminUrl: `${apiServiceUrl}${API_ADMIN_PATH}`,
       });
       setLoading(false);
     } catch (err) {
