@@ -37,10 +37,10 @@ export function UseCases() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
-            See how <span className="text-gradient-blue">your site</span> can use it
+            Built for <span className="text-gradient-blue">your site</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Website owners across industries use LLMExpert to turn their content into instant, AI-powered answers for visitors
+            Perfect for any website with content worth searching -- docs, products, FAQs, and more
           </p>
         </motion.div>
 
