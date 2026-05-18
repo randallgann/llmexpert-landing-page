@@ -6,10 +6,10 @@ import { motion, useReducedMotion } from "framer-motion"
 import { useConfig } from "@/hooks/use-config"
 
 const contentTypes = [
-  { icon: MessageSquare, label: "Instant Answers", color: "text-blue-400" },
-  { icon: Paintbrush, label: "Fully Branded", color: "text-purple-400" },
-  { icon: Code, label: "Easy Embed", color: "text-green-400" },
-  { icon: BarChart3, label: "Analytics", color: "text-amber-400" },
+  { icon: MessageSquare, label: "Auto-Ingest Channel", color: "text-blue-400" },
+  { icon: Paintbrush, label: "Branded Chat", color: "text-purple-400" },
+  { icon: Code, label: "Embed Anywhere", color: "text-green-400" },
+  { icon: BarChart3, label: "See What Fans Ask", color: "text-amber-400" },
 ]
 
 export function Hero() {
@@ -40,9 +40,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-display text-balance mb-6 leading-[1.1]"
           >
-            <span className="text-gradient-blue">AI chat</span>
-            <br />
-            <span className="text-foreground">for your site</span>
+            <span className="text-foreground">Turn your YouTube channel into an </span><span className="text-gradient-blue">AI knowledge base</span>
+            {/* Frozen string (TRUST-02 / D-05): Turn your YouTube channel into an AI knowledge base */}
           </motion.h1>
 
           <motion.p
@@ -51,7 +50,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto mb-8 text-pretty leading-relaxed px-2"
           >
-            Embed an AI-powered chat widget on your website that answers visitor questions from your own content — docs, FAQs, product pages, and more.
+            Ingest every video in your channel and embed a chat widget that answers from your own teaching — grounded in your videos, not generic AI.
           </motion.p>
 
           {/* Content type badges */}
@@ -104,7 +103,7 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-3"
           >
             <Button size="xl" rounded="full" className="gap-2 w-full sm:w-auto" onClick={handleGetStarted}>
-              Get Early Access
+              Get Started
               <ArrowRight className="w-4 h-4" />
             </Button>
             <Button

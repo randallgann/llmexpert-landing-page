@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
-import { VideoGallery } from "@/components/video-gallery"
+import { ProductWalkthrough } from "@/components/product-walkthrough"
 import { HowItWorks } from "@/components/how-it-works"
 import { UseCases } from "@/components/use-cases"
 import { Stats } from "@/components/stats"
@@ -25,7 +25,7 @@ export default function Home() {
       <Navbar />
 
       <Hero />
-      <VideoGallery />
+      <ProductWalkthrough />
       <HowItWorks />
       <UseCases />
       <Stats />
