@@ -8,6 +8,7 @@ interface Config {
   loginUrl: string;
   signupUrl: string;
   adminUrl: string;
+  walkthroughVideoId: string;
 }
 
 interface UseConfigResult {
@@ -45,6 +46,7 @@ export function useConfig(): UseConfigResult {
         loginUrl: `${apiServiceUrl}${API_AUTH_LOGIN_PATH}`,
         signupUrl: `${apiServiceUrl}${API_AUTH_SIGNUP_PATH}`,
         adminUrl: `${apiServiceUrl}${API_ADMIN_PATH}`,
+        walkthroughVideoId: process.env.NEXT_PUBLIC_WALKTHROUGH_VIDEO_ID || '',
       });
       setLoading(false);
     } catch (err) {
