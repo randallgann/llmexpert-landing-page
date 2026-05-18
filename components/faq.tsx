@@ -5,9 +5,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const faqs = [
   {
-    question: "How does the chat widget get answers from my content?",
+    question: "How does the widget answer from my videos?",
     answer:
-      "The widget uses retrieval-augmented generation (RAG). When a visitor asks a question, it searches your uploaded content — docs, FAQs, product pages — and generates an answer grounded in those sources. It never makes things up from general AI training data.",
+      "The widget uses retrieval-augmented generation (RAG). When a fan asks a question, it searches the transcripts of your indexed videos and generates an answer grounded in your own teaching — it never makes things up from general AI training data.",
   },
   {
     question: "Will it slow down my website?",
@@ -22,7 +22,7 @@ const faqs = [
   {
     question: "What if the AI gives a wrong answer?",
     answer:
-      "The widget only answers from content you've explicitly added. It won't speculate outside that scope. You can review conversation logs in your analytics dashboard and update content to improve accuracy over time.",
+      "The widget only answers from videos you've explicitly indexed. It won't speculate outside that scope. You can review conversation logs in your analytics dashboard and re-index or remove specific videos to improve accuracy over time.",
   },
   {
     question: "How do I add it to my site?",
@@ -33,6 +33,11 @@ const faqs = [
     question: "What happens when I hit my plan's conversation limit?",
     answer:
       "The widget stays visible but new conversations pause until your next billing cycle or until you upgrade. We notify you by email before you reach your limit so there's no surprise downtime.",
+  },
+  {
+    question: "Does this only work for YouTube channels? What if I have docs or a website?",
+    answer:
+      "YouTube channels are the primary focus, but it still works. We also support docs/PDFs/TXT uploads and URL crawls — the same widget answers from whichever sources you provide.",
   },
 ]
 
@@ -51,7 +56,7 @@ export function FAQ() {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
             Frequently asked <span className="text-gradient-blue">questions</span>
           </h2>
-          <p className="text-muted-foreground">Common questions from website owners adding an AI chat widget</p>
+          <p className="text-muted-foreground">Common questions from creators connecting their channel</p>
         </motion.div>
 
         <motion.div

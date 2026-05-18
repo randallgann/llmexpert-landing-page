@@ -1,26 +1,26 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { ShoppingCart, BookOpen, Headphones } from "lucide-react"
+import { Youtube, GraduationCap, Mic } from "lucide-react"
 
 const useCases = [
   {
-    icon: ShoppingCart,
-    title: "E-Commerce Stores",
+    icon: Youtube,
+    title: "Course Creators",
     description:
-      "Answer product questions instantly. Help shoppers find the right size, check shipping policies, or get order help — without leaving your store.",
+      "Fans ask questions between lessons; the widget answers from your video library so you don't repeat yourself in every comment thread.",
   },
   {
-    icon: BookOpen,
-    title: "Documentation Sites",
+    icon: GraduationCap,
+    title: "Educators & Teachers",
     description:
-      "Turn your docs into a searchable conversation. Visitors get instant, accurate answers from your actual documentation — no digging required.",
+      "Students get instant answers grounded in your lectures and course materials — available 24/7, in the student's own words.",
   },
   {
-    icon: Headphones,
-    title: "SaaS Help Centers",
+    icon: Mic,
+    title: "Podcasters with a Channel",
     description:
-      "Deflect support tickets before they're submitted. Let your knowledge base answer common questions 24/7 so your team handles only what matters.",
+      "Listeners explore your back catalogue through conversation instead of search — every episode becomes discoverable by topic.",
   },
 ]
 
@@ -37,10 +37,10 @@ export function UseCases() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
-            Built for <span className="text-gradient-blue">your site</span>
+            Built for <span className="text-gradient-blue">creators</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Perfect for any website with content worth searching -- docs, products, FAQs, and more
+            For anyone with a YouTube channel and an audience that keeps asking the same questions
           </p>
         </motion.div>
 

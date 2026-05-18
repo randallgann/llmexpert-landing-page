@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion"
 
 const stats = [
-  { value: "RAG-Powered", label: "Answers grounded in your actual content, not generic AI" },
-  { value: "5-Minute Setup", label: "Embed a single script tag -- works on any website" },
-  { value: "Fully Branded", label: "Customize colors, tone, and behavior to match your site" },
+  { value: "Channel-Native", label: "Transcribes and indexes your videos automatically — no manual uploads" },
+  { value: "RAG-Grounded", label: "Answers come from your videos, not generic AI training data" },
+  { value: "One Script Tag", label: "Embed on any site in under 5 minutes" },
 ]
 
 export function Stats() {

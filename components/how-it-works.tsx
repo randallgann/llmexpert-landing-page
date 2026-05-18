@@ -1,14 +1,14 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { Upload, Paintbrush, Code } from "lucide-react"
+import { Youtube, Paintbrush, Code } from "lucide-react"
 
 const steps = [
   {
-    icon: Upload,
-    title: "Upload Your Content",
+    icon: Youtube,
+    title: "Connect Your Channel",
     description:
-      "Add your docs, FAQs, and product pages to a Qdrant collection. Paste URLs or upload files directly — your content becomes the knowledge base for the chat widget.",
+      "Paste your YouTube channel URL — every video is transcribed and indexed automatically. No manual uploads, no copy-pasting transcripts.",
   },
   {
     icon: Paintbrush,
