@@ -7,68 +7,37 @@ import { useConfig } from "@/hooks/use-config"
 
 const plans = [
   {
-    name: "Free",
-    price: "$0",
+    name: "Creator",
+    price: "$49",
     period: "/month",
-    description: "Get started with a single site",
+    description: "Turn your YouTube channel into an AI knowledge base",
     features: [
-      "1 website",
-      "100 conversations/month",
-      "1 content collection",
-      "Community support",
-      "LLMExpert branding",
+      "1 YouTube channel",
+      "Transcript-based knowledge base",
+      "Embeddable chat widget for your site",
+      "Included tokens for conversations",
     ],
-    cta: "Get Early Access",
+    cta: "Get Started",
     featured: false,
+    planKey: "creator",
   },
   {
-    name: "Starter",
-    price: "$29",
+    name: "Studio",
+    price: "$149",
     period: "/month",
-    description: "For growing sites with real traffic",
+    description: "For educators who need full content flexibility",
     features: [
-      "Up to 3 websites",
-      "1,000 conversations/month",
-      "3 content collections",
-      "Email support",
-      "Basic analytics",
+      "Unlimited channels",
+      "Transcript-based knowledge base",
+      "Embeddable chat widget for your site",
+      "Document upload",
+      "URL crawl",
+      "Multi-model selector",
+      "Included tokens for conversations",
     ],
-    cta: "Get Early Access",
-    featured: false,
-  },
-  {
-    name: "Pro",
-    price: "$79",
-    period: "/month",
-    description: "For teams that need full control",
-    features: [
-      "Up to 10 websites",
-      "Unlimited conversations",
-      "Unlimited content collections",
-      "Custom widget branding",
-      "Visitor analytics",
-      "Priority support",
-      "API access",
-    ],
-    cta: "Get Early Access",
+    cta: "Get Started",
     featured: true,
-  },
-  {
-    name: "Business",
-    price: "$199",
-    period: "/month",
-    description: "Custom plans for large teams",
-    features: [
-      "Unlimited websites",
-      "Unlimited conversations",
-      "Dedicated infrastructure",
-      "Custom integrations",
-      "SLA guarantee",
-      "Dedicated support",
-      "SSO and team management",
-    ],
-    cta: "Contact Sales",
-    featured: false,
+    planKey: "studio",
   },
 ]
 
@@ -76,12 +45,9 @@ export function Pricing() {
   const shouldReduceMotion = useReducedMotion()
   const { config } = useConfig()
 
-  const handleCTA = (planName: string) => {
-    if (planName === "Business") {
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
-    } else if (config?.signupUrl) {
-      window.location.href = config.signupUrl
-    }
+  const handleCTA = (planKey: string) => {
+    const base = config?.signupUrl || "/api/auth/login"
+    window.location.href = `${base}?intent=checkout&plan=${planKey}`
   }
 
   return (
@@ -100,7 +66,7 @@ export function Pricing() {
           <p className="text-sm sm:text-base text-muted-foreground">No hidden fees. Cancel anytime.</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
@@ -143,13 +109,29 @@ export function Pricing() {
                 size="lg"
                 rounded="full"
                 className="w-full gap-2"
-                onClick={() => handleCTA(plan.name)}
+                onClick={() => handleCTA(plan.planKey)}
               >
                 {plan.cta}
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </motion.div>
           ))}
+        </div>
+
+        <div className="text-center mt-8">
+          <span className="text-xs text-muted-foreground">
+            Looking for usage-based pricing?{" "}
+            <a
+              href="#faq-token-plans"
+              className="text-primary hover:underline"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById("faq-token-plans")?.scrollIntoView({ behavior: "smooth" })
+              }}
+            >
+              See our token plans →
+            </a>
+          </span>
         </div>
       </div>
     </section>
