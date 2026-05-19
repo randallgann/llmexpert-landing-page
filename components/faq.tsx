@@ -3,7 +3,17 @@
 import { motion, useReducedMotion } from "framer-motion"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
-const faqs = [
+// Anchor id contract — the landing-page pricing CTA scrolls into this id.
+// Keep in sync with components/pricing.tsx legacy-plans link href "#faq-token-plans".
+const TOKEN_PLANS_ANCHOR_ID = "faq-token-plans"
+
+interface FAQ {
+  question: string
+  answer: string
+  id?: string
+}
+
+const faqs: FAQ[] = [
   {
     question: "How does the widget answer from my videos?",
     answer:
@@ -39,6 +49,12 @@ const faqs = [
     answer:
       "YouTube channels are the primary focus, but it still works. We also support docs/PDFs/TXT uploads and URL crawls — the same widget answers from whichever sources you provide.",
   },
+  {
+    question: "Looking for usage-based pricing?",
+    answer:
+      "We also offer token-based plans for teams with variable usage needs. Contact us or visit your billing settings to explore these options.",
+    id: "faq-token-plans",
+  },
 ]
 
 export function FAQ() {
@@ -70,6 +86,7 @@ export function FAQ() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
+                id={faq.id || undefined}
                 className="border border-border rounded-xl px-6 bg-card/30"
               >
                 <AccordionTrigger className="text-left text-foreground hover:text-primary hover:no-underline py-5">
