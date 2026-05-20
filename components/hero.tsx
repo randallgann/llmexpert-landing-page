@@ -1,9 +1,12 @@
 "use client"
 
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, MessageSquare, Paintbrush, Code, BarChart3 } from "lucide-react"
 import { motion, useReducedMotion } from "framer-motion"
 import { useConfig } from "@/hooks/use-config"
+import { DemoModal } from "@/components/demo-modal"
+import { DemoChatPanel } from "@/components/demo-chat-panel"
 
 const contentTypes = [
   { icon: MessageSquare, label: "Auto-Ingest Channel", color: "text-blue-400" },
@@ -16,10 +19,24 @@ export function Hero() {
   const shouldReduceMotion = useReducedMotion()
   const { config } = useConfig()
 
+  // Demo modal + chat panel state
+  const [demoModalOpen, setDemoModalOpen] = useState(false)
+  const [activeDemoWidgetId, setActiveDemoWidgetId] = useState<string | null>(null)
+  const [activeDemoChannelName, setActiveDemoChannelName] = useState('')
+
   const handleGetStarted = () => {
     if (config?.signupUrl) {
       window.location.href = config.signupUrl
     }
+  }
+
+  const handleChannelSelected = (demoWidgetId: string, channelName: string) => {
+    setActiveDemoWidgetId(demoWidgetId)
+    setActiveDemoChannelName(channelName)
+  }
+
+  const handlePasteUrlScroll = () => {
+    document.getElementById('paste-demo')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   const fadeUp = {
@@ -117,8 +134,51 @@ export function Hero() {
               <ArrowRight className="w-4 h-4" />
             </Button>
           </motion.div>
+
+          {/* Demo CTAs — Surface 1A (delay 0.7, one step after existing buttons) */}
+          <motion.div
+            initial={shouldReduceMotion ? {} : fadeUp.initial}
+            animate={fadeUp.animate}
+            transition={{ duration: 0.5, delay: 0.7 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4"
+          >
+            <Button
+              size="xl"
+              rounded="full"
+              className="gap-2 w-full sm:w-auto"
+              onClick={() => setDemoModalOpen(true)}
+            >
+              Try a Sample Channel
+            </Button>
+            <Button
+              variant="outline"
+              size="xl"
+              rounded="full"
+              className="gap-2 bg-transparent w-full sm:w-auto"
+              onClick={handlePasteUrlScroll}
+            >
+              Paste your YouTube URL
+            </Button>
+          </motion.div>
         </div>
       </div>
+
+      {/* Demo modal (sample channel selector) */}
+      <DemoModal
+        open={demoModalOpen}
+        onOpenChange={setDemoModalOpen}
+        onChannelSelected={handleChannelSelected}
+      />
+
+      {/* Inline demo chat panel — shown after sample channel selection */}
+      {activeDemoWidgetId && (
+        <div className="px-4">
+          <DemoChatPanel
+            demoWidgetId={activeDemoWidgetId}
+            channelName={activeDemoChannelName}
+          />
+        </div>
+      )}
     </section>
   )
 }
