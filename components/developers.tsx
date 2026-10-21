@@ -8,10 +8,10 @@ import { Button } from "@/components/ui/button"
 // Facts verified against the live product (Issue #32 §1.2): the /mcp endpoint, Bearer API key auth,
 // the 13 tools from tools/list, and x402 on transcribe and query_collection only (USDC on Base).
 const MCP_URL = "https://llmexpert.io/mcp"
-// The Registry UI has no per-server page and ignores query parameters, so the link goes to its front
-// page and the server name is shown (and copyable) for its search box (Issue #32 P2).
-const REGISTRY_URL = "https://registry.modelcontextprotocol.io/"
+// The Registry UI has no per-server page, but ?q= pre-fills its search and filters to our listing (the
+// results sit below its "Recently Updated" grid). The name is also shown and copyable (Issue #32 P2/P3).
 const REGISTRY_NAME = "io.llmexpert/transcription"
+const REGISTRY_URL = `https://registry.modelcontextprotocol.io/?q=${encodeURIComponent(REGISTRY_NAME)}`
 
 const MCP_CONFIG = JSON.stringify(
   {
