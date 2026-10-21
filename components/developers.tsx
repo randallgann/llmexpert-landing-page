@@ -8,7 +8,10 @@ import { Button } from "@/components/ui/button"
 // Facts verified against the live product (Issue #32 §1.2): the /mcp endpoint, Bearer API key auth,
 // the 13 tools from tools/list, and x402 on transcribe and query_collection only (USDC on Base).
 const MCP_URL = "https://llmexpert.io/mcp"
-const REGISTRY_URL = "https://registry.modelcontextprotocol.io/?q=io.llmexpert%2Ftranscription"
+// The Registry UI has no per-server page and ignores query parameters, so the link goes to its front
+// page and the server name is shown (and copyable) for its search box (Issue #32 P2).
+const REGISTRY_URL = "https://registry.modelcontextprotocol.io/"
+const REGISTRY_NAME = "io.llmexpert/transcription"
 
 const MCP_CONFIG = JSON.stringify(
   {
@@ -80,6 +83,7 @@ const toolGroups = [
 export function Developers() {
   const shouldReduceMotion = useReducedMotion()
   const [copied, setCopied] = useState(false)
+  const [nameCopied, setNameCopied] = useState(false)
 
   const handleCopy = async () => {
     try {
@@ -88,6 +92,16 @@ export function Developers() {
       setTimeout(() => setCopied(false), 2000)
     } catch {
       setCopied(false)
+    }
+  }
+
+  const handleCopyName = async () => {
+    try {
+      await navigator.clipboard.writeText(REGISTRY_NAME)
+      setNameCopied(true)
+      setTimeout(() => setNameCopied(false), 2000)
+    } catch {
+      setNameCopied(false)
     }
   }
 
@@ -166,10 +180,24 @@ export function Developers() {
             <div className="mt-6">
               <Button asChild variant="outline" rounded="full" className="gap-2 bg-transparent">
                 <a href={REGISTRY_URL} target="_blank" rel="noopener noreferrer">
-                  Listed in the MCP Registry
+                  Find us in the MCP Registry
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </Button>
+              <p className="mt-3 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+                Search for
+                <span className="inline-flex items-center gap-1">
+                  <code className="font-mono text-foreground">{REGISTRY_NAME}</code>
+                  <button
+                    type="button"
+                    onClick={handleCopyName}
+                    className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-foreground/10 transition-colors"
+                    aria-label={nameCopied ? "Copied" : "Copy server name"}
+                  >
+                    {nameCopied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
+                  </button>
+                </span>
+              </p>
             </div>
           </div>
 
