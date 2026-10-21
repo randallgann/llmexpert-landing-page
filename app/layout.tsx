@@ -14,14 +14,14 @@ const _ptMono = PT_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "llmexpert.io — AI Chat Widget for Your Website",
+  title: "llmexpert.io — AI widget, Transcription API and MCP server for YouTube knowledge",
   description:
-    "Add a fully branded AI chat bubble to your website in minutes. Answers visitor questions from your own content — docs, FAQs, product pages.",
+    "Turn YouTube videos, channels and playlists into searchable, cited knowledge: a branded Q&A widget for your site, a Transcription API, and an MCP server for AI agents.",
   generator: "llmexpert.io",
   openGraph: {
-    title: "llmexpert.io — AI Chat Widget for Your Website",
+    title: "llmexpert.io — AI widget, Transcription API and MCP server for YouTube knowledge",
     description:
-      "Add a fully branded AI chat bubble to your website in minutes. Answers visitor questions from your own content.",
+      "Turn YouTube videos, channels and playlists into searchable, cited knowledge: a branded Q&A widget for your site, a Transcription API, and an MCP server for AI agents.",
     url: "https://llmexpert.io",
     siteName: "llmexpert.io",
     type: "website",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "llmexpert.io — AI Chat Widget for Your Website",
+    title: "llmexpert.io — AI widget, Transcription API and MCP server for YouTube knowledge",
     description:
-      "Add a fully branded AI chat bubble to your website in minutes.",
+      "Searchable, cited knowledge from YouTube: a Q&A widget for your site, a Transcription API, and an MCP server for AI agents.",
     images: ["https://llmexpert.io/og.png"],
   },
   icons: {

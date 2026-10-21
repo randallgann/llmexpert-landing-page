@@ -11,6 +11,7 @@ const navLinks = [
   { href: "#features", label: "Features" },
   { href: "#pricing", label: "Pricing" },
   { href: "#how-it-works", label: "How It Works" },
+  { href: "#developers", label: "Developers" },
 ]
 
 export function Navbar() {

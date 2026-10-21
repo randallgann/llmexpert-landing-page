@@ -3,8 +3,8 @@
 import { motion, useReducedMotion } from "framer-motion"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
-// Anchor id contract — the landing-page pricing CTA scrolls into this id.
-// Keep in sync with components/pricing.tsx legacy-plans link href "#faq-token-plans".
+// Anchor id for the usage-pricing answer (kept stable for existing #faq-token-plans links).
+// Its prices mirror components/pricing.tsx.
 const TOKEN_PLANS_ANCHOR_ID = "faq-token-plans"
 
 interface FAQ {
@@ -40,11 +40,6 @@ const faqs: FAQ[] = [
       "Copy one script tag from your dashboard and paste it before the closing </body> tag on your site. Works with any platform — WordPress, Webflow, Shopify, custom HTML — no developer needed.",
   },
   {
-    question: "What happens when I hit my plan's conversation limit?",
-    answer:
-      "The widget stays visible but new conversations pause until your next billing cycle or until you upgrade. We notify you by email before you reach your limit so there's no surprise downtime.",
-  },
-  {
     question: "Does this only work for YouTube channels? What if I have docs or a website?",
     answer:
       "YouTube channels are the primary focus, but it still works. We also support docs/PDFs/TXT uploads and URL crawls — the same widget answers from whichever sources you provide.",
@@ -52,7 +47,7 @@ const faqs: FAQ[] = [
   {
     question: "Looking for usage-based pricing?",
     answer:
-      "We also offer token-based plans for teams with variable usage needs. Contact us or visit your billing settings to explore these options.",
+      "Yes. The Transcription API and MCP server are pay as you go: $0.01 per minute for standard transcription, $0.03 per minute for Whisper (1-minute minimum per video), and $0.02 flat per query. The quote tool is free, so you can see the exact price before you transcribe.",
     id: "faq-token-plans",
   },
 ]

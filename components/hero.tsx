@@ -67,7 +67,17 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto mb-8 text-pretty leading-relaxed px-2"
           >
-            Ingest every video in your channel and embed a chat widget that answers from your own teaching — grounded in your videos, not generic AI.
+            Turn YouTube videos, channels and playlists into searchable, cited knowledge — for your visitors with an embeddable chat widget, and for AI agents with the Transcription API and MCP server.{" "}
+            <a
+              href="#developers"
+              className="text-primary hover:underline whitespace-nowrap"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById("developers")?.scrollIntoView({ behavior: "smooth" })
+              }}
+            >
+              For developers →
+            </a>
           </motion.p>
 
           {/* Content type badges */}

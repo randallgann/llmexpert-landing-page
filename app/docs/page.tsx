@@ -11,7 +11,7 @@ const quickSetupSteps = [
   {
     step: 1,
     title: "Create your account",
-    description: "Sign up at llmexpert.io and choose a plan that fits your needs.",
+    description: "Sign up at llmexpert.io.",
   },
   {
     step: 2,
@@ -63,7 +63,7 @@ const features = [
   {
     title: "API access",
     description:
-      "Pro and Business plan users get API access to integrate the chat functionality into custom workflows and applications.",
+      "Any account can create an API key in Settings → Developer API keys, for the Transcription API and the MCP server at https://llmexpert.io/mcp. Or pay per call in USDC on Base via x402 (transcribe, query_collection).",
   },
 ]
 
@@ -135,22 +135,6 @@ export default function DocsPage() {
           </div>
         </section>
 
-        {/* Plans */}
-        <section className="mb-12">
-          <h2 className="text-xl font-semibold text-foreground mb-4">Plans</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            llmexpert.io offers four tiers: <strong className="text-foreground">Free</strong>,{" "}
-            <strong className="text-foreground">Starter</strong>,{" "}
-            <strong className="text-foreground">Pro</strong>, and{" "}
-            <strong className="text-foreground">Business</strong>. The Free plan lets you explore
-            the product with limited monthly conversations. Paid plans unlock higher conversation
-            limits, multiple content collections, custom branding, and API access.{" "}
-            <Link href="/#pricing" className="text-primary hover:underline">
-              See full pricing details &rarr;
-            </Link>
-          </p>
-        </section>
-
         {/* Support */}
         <section className="mb-12">
           <h2 className="text-xl font-semibold text-foreground mb-4">Support</h2>
@@ -163,7 +147,7 @@ export default function DocsPage() {
             <a href="mailto:support@llmexpert.io" className="text-primary hover:underline">
               support@llmexpert.io
             </a>
-            . Paid plan customers receive priority email support.
+            .
           </p>
         </section>
 

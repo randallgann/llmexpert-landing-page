@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { ProductWalkthrough } from "@/components/product-walkthrough"
 import { HowItWorks } from "@/components/how-it-works"
+import { Developers } from "@/components/developers"
 import { UseCases } from "@/components/use-cases"
 import { Stats } from "@/components/stats"
 import { Pricing } from "@/components/pricing"
@@ -27,6 +28,7 @@ export default function Home() {
       <Hero />
       <ProductWalkthrough />
       <HowItWorks />
+      <Developers />
       <UseCases />
       <Stats />
       <Pricing />
