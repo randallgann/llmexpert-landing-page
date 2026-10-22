@@ -53,7 +53,7 @@ export function Pricing() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="p-6 sm:p-8 rounded-2xl border bg-card border-primary/50"
         >
-          <h3 className="text-base sm:text-lg font-semibold text-foreground mb-6">Transcription API &amp; MCP</h3>
+          <h3 className="text-base sm:text-lg font-semibold text-foreground mb-6">Prices</h3>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
             {usagePrices.map((item) => (
