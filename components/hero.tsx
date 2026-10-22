@@ -120,7 +120,7 @@ export function Hero() {
             <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
               Now in <span className="text-gradient-blue">early access</span>
             </p>
-            <p className="text-muted-foreground text-xs sm:text-sm">Be among the first to add AI chat to your site — free during early access</p>
+            <p className="text-muted-foreground text-xs sm:text-sm">Add AI chat to your site. New accounts start with $5 of credit.</p>
           </motion.div>
 
           <motion.div

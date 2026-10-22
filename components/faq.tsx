@@ -47,7 +47,7 @@ const faqs: FAQ[] = [
   {
     question: "Looking for usage-based pricing?",
     answer:
-      "Yes. The Transcription API and MCP server are pay as you go: $0.01 per minute for standard transcription, $0.03 per minute for Whisper (1-minute minimum per video), and $0.02 flat per query. The quote tool is free, so you can see the exact price before you transcribe.",
+      "Yes. The Transcription API and MCP server are pay as you go: $0.01 per minute for standard transcription, $0.03 per minute for Whisper (1-minute minimum per video), and $0.02 flat per query. The quote tool is free, so you can see the exact price before you transcribe. Everything is paid from one prepaid balance: top up $10, $25 or $100, and it never expires. New accounts start with $5 of credit. Widget and dashboard chat answers cost $0.02 per message, paid by the site owner.",
     id: "faq-token-plans",
   },
 ]

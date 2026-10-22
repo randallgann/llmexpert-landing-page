@@ -10,7 +10,8 @@ import { useConfig } from "@/hooks/use-config"
 const usagePrices = [
   { label: "Standard transcription", price: "$0.01", unit: "per minute" },
   { label: "Whisper transcription", price: "$0.03", unit: "per minute" },
-  { label: "Each query", price: "$0.02", unit: "flat, channel or collection" },
+  { label: "API or MCP query", price: "$0.02", unit: "flat, channel or collection" },
+  { label: "Widget or dashboard chat answer", price: "$0.02", unit: "per message, paid by the site owner" },
 ]
 
 const usageNotes = [
@@ -41,7 +42,7 @@ export function Pricing() {
             <span className="text-gradient-blue">Pay as you go</span>
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Usage pricing for the Transcription API and MCP server. You pay for what you transcribe and ask.
+            One prepaid balance for everything: top up $10, $25 or $100; it never expires. New accounts start with $5.
           </p>
         </motion.div>
 
@@ -54,7 +55,7 @@ export function Pricing() {
         >
           <h3 className="text-base sm:text-lg font-semibold text-foreground mb-6">Transcription API &amp; MCP</h3>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
             {usagePrices.map((item) => (
               <div key={item.label} className="p-4 rounded-xl border border-border bg-background/50">
                 <dt className="text-xs sm:text-sm text-muted-foreground mb-2">{item.label}</dt>

@@ -35,7 +35,7 @@ export function FinalCTA() {
               Be a founding customer
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-              LLMExpert is in early access. Join now to get free access, direct founder support, and help shape the product.
+              LLMExpert is in early access. Join now: your account starts with $5 of credit, plus direct founder support.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="xl" rounded="full" className="gap-2 min-w-[200px]" onClick={handleGetStarted}>
