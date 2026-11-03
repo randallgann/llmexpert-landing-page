@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
+import { TalksSearch } from "@/components/talks-search"
 import { ProductWalkthrough } from "@/components/product-walkthrough"
 import { HowItWorks } from "@/components/how-it-works"
 import { Developers } from "@/components/developers"
@@ -26,6 +27,7 @@ export default function Home() {
       <Navbar />
 
       <Hero />
+      <TalksSearch />
       <ProductWalkthrough />
       <HowItWorks />
       <Developers />

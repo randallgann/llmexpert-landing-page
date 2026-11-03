@@ -7,7 +7,10 @@ import { Menu, X, ArrowRight, Brain } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useConfig } from "@/hooks/use-config"
 
+// "/talks" (Issue #53) is a path served by api-service, not this static export: path links render as a plain
+// <a> (next/link would try a client-side route the bundle doesn't have); in-page anchors keep next/link.
 const navLinks = [
+  { href: "/talks", label: "Talks" },
   { href: "#features", label: "Features" },
   { href: "#pricing", label: "Pricing" },
   { href: "#how-it-works", label: "How It Works" },
@@ -57,15 +60,25 @@ export function Navbar() {
 
           {/* Desktop Navigation - hidden below lg */}
           <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.href.startsWith("/") ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ),
+            )}
           </div>
 
           {/* Desktop Buttons - hidden below lg */}
@@ -132,16 +145,26 @@ export function Navbar() {
 
               <div className="flex-1 overflow-y-auto px-6 pt-4 pb-4">
                 {/* Nav Links Section */}
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="block px-4 py-3 text-base text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-foreground/10"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {navLinks.map((link) =>
+                  link.href.startsWith("/") ? (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className="block px-4 py-3 text-base text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-foreground/10"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="block px-4 py-3 text-base text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-foreground/10"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ),
+                )}
               </div>
 
               <div className="px-6 py-4 border-t border-border/50 bg-background flex flex-col gap-3">
