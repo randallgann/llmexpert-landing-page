@@ -42,7 +42,7 @@ const faqs: FAQ[] = [
   {
     question: "Does this only work for YouTube channels? What if I have docs or a website?",
     answer:
-      "YouTube channels are the primary focus, but it still works. We also support docs/PDFs/TXT uploads and URL crawls — the same widget answers from whichever sources you provide.",
+      "YouTube channels are the primary focus, but it still works. It also takes docs/PDFs/TXT uploads and URL crawls — the same widget answers from whichever sources you provide.",
   },
   {
     question: "Looking for usage-based pricing?",

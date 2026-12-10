@@ -25,7 +25,7 @@ export function Stats() {
             Why <span className="text-gradient-blue">LLMExpert</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Real capabilities, not vanity metrics
+            What it does today
           </p>
         </motion.div>
 

@@ -80,7 +80,7 @@ export function Contact() {
 
       setFormStatus({
         type: "success",
-        message: "Thank you! Your message has been sent. We'll get back to you soon.",
+        message: "Thank you! Your message has been sent. I'll get back to you soon.",
       })
 
       setFormData({ name: "", email: "", message: "" })
@@ -114,10 +114,10 @@ export function Contact() {
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
-            Talk to <span className="text-gradient-blue">sales</span>
+            Get in <span className="text-gradient-blue">touch</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Questions about Enterprise plans, custom integrations, or volume pricing? Our team is here to help.
+            Questions about the widget, the API or the MCP server? Send a message and I&apos;ll get back to you.
           </p>
         </motion.div>
 
@@ -179,7 +179,7 @@ export function Contact() {
                 value={formData.message}
                 onChange={handleChange}
                 rows={5}
-                placeholder="How can we help you?"
+                placeholder="What do you want to know?"
                 className="bg-background resize-none"
               />
             </div>
