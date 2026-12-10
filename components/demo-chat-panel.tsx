@@ -252,17 +252,8 @@ export function DemoChatPanel({ demoWidgetId, channelName, youtubeUrl = '' }: De
         />
       )}
 
-      {/* Widget embed frame */}
-      <div
-        className={`
-          rounded-2xl overflow-hidden border border-border
-          min-h-[400px] sm:min-h-[300px]
-          ${capReached ? 'relative' : ''}
-        `}
-        ref={containerRef}
-        onClick={capReached ? handleMessageAttempt : undefined}
-        aria-label="Demo chat widget"
-      />
+      {/* The chat itself is the widget's bubble at the corner of the page; the empty frame that
+          used to sit here never held it. */}
     </motion.div>
   )
 }
