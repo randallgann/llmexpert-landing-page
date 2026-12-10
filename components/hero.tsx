@@ -160,15 +160,9 @@ export function Hero() {
             >
               Try a Sample Channel
             </Button>
-            <Button
-              variant="outline"
-              size="xl"
-              rounded="full"
-              className="gap-2 bg-transparent w-full sm:w-auto"
-              onClick={handlePasteUrlScroll}
-            >
-              Paste your YouTube URL
-            </Button>
+            {/* The "Paste your YouTube URL" button is hidden until the paste-URL demo ships.
+                To bring it back: render <PasteUrlForm /> (id="paste-demo") in app/page.tsx and add
+                a Button here with onClick={handlePasteUrlScroll}. */}
           </motion.div>
         </div>
       </div>
