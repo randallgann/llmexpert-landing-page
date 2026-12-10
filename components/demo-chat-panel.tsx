@@ -122,8 +122,9 @@ export function DemoChatPanel({ demoWidgetId, channelName, youtubeUrl = '' }: De
         onReady: () => {
           if (destroyed) return
           setWidgetReady(true)
-          // Open the chat so the visitor sees it without hunting for the bubble
-          widgetInstance()?.open()
+          // On a wide screen, open the chat so the visitor sees it without hunting for the
+          // bubble. On a phone the open chat covers the page, so a question button opens it.
+          if (window.matchMedia('(min-width: 768px)').matches) widgetInstance()?.open()
         },
         onError: () => {
           // Widget load error — non-fatal; container still renders
@@ -219,9 +220,14 @@ export function DemoChatPanel({ demoWidgetId, channelName, youtubeUrl = '' }: De
         {channelName && (
           <p className="text-sm text-muted-foreground">{channelName}</p>
         )}
-        <p className="text-sm text-muted-foreground mt-2">
+        <p className="hidden md:block text-sm text-muted-foreground mt-2">
           The chat is open at the bottom right. Ask anything about the video
           {showPrompts && prompts.length > 0 ? ', or start with one of these.' : '.'}
+        </p>
+        <p className="md:hidden text-sm text-muted-foreground mt-2">
+          {showPrompts && prompts.length > 0
+            ? 'Tap a question to open the chat.'
+            : 'The chat bubble is at the bottom right.'}
         </p>
       </div>
 
