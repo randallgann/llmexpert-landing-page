@@ -26,6 +26,7 @@ const SAMPLE_CHANNELS: SampleChannel[] = [
     avatarInitials: 'FC',
     avatarColor: 'bg-blue-600',
     demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_FREECODECAMP || '44a71537-20e6-4135-a06b-6e0194a50aab',
+    prompts: ['What is JSON?', 'What data types does JSON support?', 'How do I parse JSON in JavaScript?'],
   },
   {
     id: 'crashcourse',
@@ -34,6 +35,7 @@ const SAMPLE_CHANNELS: SampleChannel[] = [
     avatarInitials: 'CC',
     avatarColor: 'bg-purple-600',
     demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_CRASHCOURSE || 'd3ed1946-2cef-4c94-9fdd-f2743f77cabf',
+    prompts: ['What is psychology?', 'Who was Sigmund Freud?', 'What is behaviorism?'],
   },
   {
     id: '3blue1brown',
@@ -42,6 +44,7 @@ const SAMPLE_CHANNELS: SampleChannel[] = [
     avatarInitials: '3B',
     avatarColor: 'bg-amber-600',
     demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_3BLUE1BROWN || '475c93f4-2504-4f71-b042-c1c31ab1b9e8',
+    prompts: ['What is a neural network?', 'What does a single neuron hold?', 'Why is the network built in layers?'],
   },
   {
     id: 'lex-fridman',
@@ -50,8 +53,14 @@ const SAMPLE_CHANNELS: SampleChannel[] = [
     avatarInitials: 'LF',
     avatarColor: 'bg-green-700',
     demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_LEX_FRIDMAN || '57b0b11d-9228-4630-a86f-80716b4032c8',
+    prompts: ['When does Demis Hassabis expect AGI?', 'How does Demis Hassabis define AGI?', 'What would show that a system is AGI?'],
   },
 ]
+
+/** The one-click questions for a sample widget (none for a widget that is not a sample). */
+export function samplePromptsFor(demoWidgetId: string): string[] {
+  return SAMPLE_CHANNELS.find((c) => c.demoWidgetId === demoWidgetId)?.prompts ?? []
+}
 
 // ---------------------------------------------------------------------------
 // Props

@@ -20,6 +20,8 @@ export interface SampleChannel {
   avatarColor: string
   /** Pre-processed demo widget ID (from seed script) */
   demoWidgetId: string
+  /** Questions this channel's sample video answers, offered as one-click prompts */
+  prompts?: string[]
 }
 
 interface SampleChannelCardProps {

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { MessageCapNudge } from "@/components/message-cap-nudge"
+import { samplePromptsFor } from "@/components/demo-modal"
 
 // ---------------------------------------------------------------------------
 // Widget global type declaration (UMD bundle loaded via <script>)
@@ -14,6 +15,7 @@ declare global {
     RAGChatWidget?: {
       init: (config: RAGChatWidgetConfig) => RAGChatWidgetHandle
       destroy: () => void
+      getInstance?: () => RAGChatWidgetHandle | null | undefined
     }
   }
 }
@@ -32,6 +34,7 @@ interface RAGChatWidgetConfig {
 interface RAGChatWidgetHandle {
   open: () => void
   close: () => void
+  sendMessage?: (message: string) => unknown
 }
 
 // ---------------------------------------------------------------------------
@@ -46,12 +49,15 @@ interface DemoChatPanelProps {
   youtubeUrl?: string
 }
 
-// Suggested prompts shown before first message
-const SUGGESTED_PROMPTS = [
-  'What are the key concepts covered?',
-  'Give me a quick summary',
-  'What should I learn next?',
-]
+// The widget is a chat bubble fixed to the corner of the page (not an iframe in this panel), so
+// the panel drives it through the instance the bundle exposes.
+function widgetInstance(): RAGChatWidgetHandle | null {
+  try {
+    return window.RAGChatWidget?.getInstance?.() ?? null
+  } catch {
+    return null
+  }
+}
 
 // ---------------------------------------------------------------------------
 // API URL helpers
@@ -114,7 +120,10 @@ export function DemoChatPanel({ demoWidgetId, channelName, youtubeUrl = '' }: De
         apiKey: '', // empty string → is_demo bypass fires (17-02)
         apiBaseUrl: embedHost,
         onReady: () => {
-          if (!destroyed) setWidgetReady(true)
+          if (destroyed) return
+          setWidgetReady(true)
+          // Open the chat so the visitor sees it without hunting for the bubble
+          widgetInstance()?.open()
         },
         onError: () => {
           // Widget load error — non-fatal; container still renders
@@ -154,15 +163,11 @@ export function DemoChatPanel({ demoWidgetId, channelName, youtubeUrl = '' }: De
   }, [demoWidgetId])
 
   const handlePromptClick = useCallback((prompt: string) => {
+    const widget = widgetInstance()
+    if (!widget?.sendMessage) return
     setShowPrompts(false)
-    // Inject prompt into widget via postMessage (standard web widget API)
-    const widgetFrame = containerRef.current?.querySelector('iframe')
-    if (widgetFrame?.contentWindow) {
-      widgetFrame.contentWindow.postMessage(
-        { type: 'RAG_CHAT_INJECT_MESSAGE', payload: prompt },
-        '*'
-      )
-    }
+    widget.open()
+    void Promise.resolve(widget.sendMessage(prompt)).catch(() => undefined)
   }, [])
 
   const handleNudgeDismiss = () => {
@@ -191,6 +196,7 @@ export function DemoChatPanel({ demoWidgetId, channelName, youtubeUrl = '' }: De
   }
 
   const capReached = remainingMessages === 0
+  const prompts = samplePromptsFor(demoWidgetId)
 
   return (
     <motion.div
@@ -213,12 +219,16 @@ export function DemoChatPanel({ demoWidgetId, channelName, youtubeUrl = '' }: De
         {channelName && (
           <p className="text-sm text-muted-foreground">{channelName}</p>
         )}
+        <p className="text-sm text-muted-foreground mt-2">
+          The chat is open at the bottom right. Ask anything about the video
+          {showPrompts && prompts.length > 0 ? ', or start with one of these.' : '.'}
+        </p>
       </div>
 
       {/* Suggested prompts (disappear after first message) */}
       {showPrompts && (
         <div className="flex flex-wrap gap-2 justify-center mb-4">
-          {SUGGESTED_PROMPTS.map((prompt) => (
+          {prompts.map((prompt) => (
             <Button
               key={prompt}
               variant="secondary"
