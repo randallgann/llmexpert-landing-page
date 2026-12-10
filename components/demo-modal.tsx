@@ -11,24 +11,21 @@ import {
 import { SampleChannelCard, type SampleChannel } from "@/components/sample-channel-card"
 
 // ---------------------------------------------------------------------------
-// Sample channel data (pre-processed by seed-demo-channels.ts)
+// Sample channel data
 //
-// demoWidgetId values are populated at runtime from the seeded demo widgets.
-// In development without a seeded DB, these will be placeholder values that
-// gracefully fail (widget init will error, which is non-fatal).
-//
-// In production / SIT, replace these IDs with the actual widget UUIDs produced
-// by running `npx ts-node scripts/seed-demo-channels.ts`.
+// Each demoWidgetId is a permanent sample widget in production, created by rag-widget's
+// seeder (`node dist/scripts/seed-demo-channels.js`, which prints these ids). A
+// NEXT_PUBLIC_DEMO_WIDGET_* build arg overrides one, e.g. for another environment.
 // ---------------------------------------------------------------------------
 
 const SAMPLE_CHANNELS: SampleChannel[] = [
   {
     id: 'freecodecamp',
     name: 'freeCodeCamp.org',
-    tagline: 'Learn Python – Full Course for Beginners',
+    tagline: 'Learn JSON – Full Crash Course for Beginners',
     avatarInitials: 'FC',
     avatarColor: 'bg-blue-600',
-    demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_FREECODECAMP || 'demo-freecodecamp',
+    demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_FREECODECAMP || '44a71537-20e6-4135-a06b-6e0194a50aab',
   },
   {
     id: 'crashcourse',
@@ -36,7 +33,7 @@ const SAMPLE_CHANNELS: SampleChannel[] = [
     tagline: 'Intro to Psychology — Crash Course #1',
     avatarInitials: 'CC',
     avatarColor: 'bg-purple-600',
-    demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_CRASHCOURSE || 'demo-crashcourse',
+    demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_CRASHCOURSE || 'd3ed1946-2cef-4c94-9fdd-f2743f77cabf',
   },
   {
     id: '3blue1brown',
@@ -44,15 +41,15 @@ const SAMPLE_CHANNELS: SampleChannel[] = [
     tagline: 'But what is a neural network?',
     avatarInitials: '3B',
     avatarColor: 'bg-amber-600',
-    demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_3BLUE1BROWN || 'demo-3blue1brown',
+    demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_3BLUE1BROWN || '475c93f4-2504-4f71-b042-c1c31ab1b9e8',
   },
   {
     id: 'lex-fridman',
     name: 'Lex Fridman Podcast',
-    tagline: 'Long-form AI & science conversations',
+    tagline: 'Timeline for AGI, with Demis Hassabis',
     avatarInitials: 'LF',
     avatarColor: 'bg-green-700',
-    demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_LEX_FRIDMAN || 'demo-lex-fridman',
+    demoWidgetId: process.env.NEXT_PUBLIC_DEMO_WIDGET_LEX_FRIDMAN || '57b0b11d-9228-4630-a86f-80716b4032c8',
   },
 ]
 
