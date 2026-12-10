@@ -145,25 +145,12 @@ export function Hero() {
             </Button>
           </motion.div>
 
-          {/* Demo CTAs — Surface 1A (delay 0.7, one step after existing buttons) */}
-          <motion.div
-            initial={shouldReduceMotion ? {} : fadeUp.initial}
-            animate={fadeUp.animate}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4"
-          >
-            <Button
-              size="xl"
-              rounded="full"
-              className="gap-2 w-full sm:w-auto"
-              onClick={() => setDemoModalOpen(true)}
-            >
-              Try a Sample Channel
-            </Button>
-            {/* The "Paste your YouTube URL" button is hidden until the paste-URL demo ships.
-                To bring it back: render <PasteUrlForm /> (id="paste-demo") in app/page.tsx and add
-                a Button here with onClick={handlePasteUrlScroll}. */}
-          </motion.div>
+          {/* Demo CTAs (Surface 1A) are hidden until the demos work in production.
+              "Try a Sample Channel" needs the four sample widgets seeded and their ids passed as
+              NEXT_PUBLIC_DEMO_WIDGET_* build args; then add a Button with
+              onClick={() => setDemoModalOpen(true)} here. "Paste your YouTube URL" needs
+              <PasteUrlForm /> (id="paste-demo") rendered in app/page.tsx and a Button with
+              onClick={handlePasteUrlScroll}. */}
         </div>
       </div>
 
