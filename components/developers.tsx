@@ -6,8 +6,10 @@ import { MessageSquare, FileText, Bot, Copy, Check, ArrowRight } from "lucide-re
 import { Button } from "@/components/ui/button"
 
 // Facts verified against the live product (Issue #32 §1.2): the /mcp endpoint, Bearer API key auth,
-// the 13 tools from tools/list, and x402 on transcribe and query_collection only (USDC on Base).
+// the 14 tools from tools/list (search_talks added 2026-10; re-checked 2026-12-11, LEARN_LANDING_REPOSITION §1.1), and x402 on
+// transcribe, query_collection and search_talks (the three routes /.well-known/x402 lists; USDC on Base).
 const MCP_URL = "https://llmexpert.io/mcp"
+const WALKTHROUGH_02_URL = "https://github.com/randallgann/llmexpert-platform/blob/main/docs/learn/02-mcp-call-to-metered-query.md"
 // The Registry UI has no per-server page, but ?q= pre-fills its search and filters to our listing (the
 // results sit below its "Recently Updated" grid). The name is also shown and copyable (Issue #32 P2/P3).
 const REGISTRY_NAME = "io.llmexpert/transcription"
@@ -63,6 +65,10 @@ const toolGroups = [
       { name: "get_transcript" },
       { name: "query_collection" },
     ],
+  },
+  {
+    title: "Talks",
+    tools: [{ name: "search_talks" }],
   },
   {
     title: "Channels",
@@ -172,9 +178,15 @@ export function Developers() {
             </div>
 
             <p className="text-sm text-muted-foreground mt-4">
-              No account? <code className="font-mono text-foreground">transcribe</code> and{" "}
-              <code className="font-mono text-foreground">query_collection</code> can be paid per call in USDC on Base via
-              x402.
+              <a href={WALKTHROUGH_02_URL} className="text-primary hover:underline">
+                Walkthrough 02 follows one tool call through the gateway, the key checks and the charge.
+              </a>
+            </p>
+
+            <p className="text-sm text-muted-foreground mt-4">
+              No account? <code className="font-mono text-foreground">transcribe</code>,{" "}
+              <code className="font-mono text-foreground">query_collection</code> and{" "}
+              <code className="font-mono text-foreground">search_talks</code> can be paid per call in USDC on Base via x402.
             </p>
 
             <div className="mt-6">
@@ -202,7 +214,7 @@ export function Developers() {
           </div>
 
           <div className="min-w-0">
-            <h3 className="text-base font-semibold text-foreground mb-4">13 tools</h3>
+            <h3 className="text-base font-semibold text-foreground mb-4">14 tools</h3>
             <div className="space-y-5">
               {toolGroups.map((group) => (
                 <div key={group.title}>

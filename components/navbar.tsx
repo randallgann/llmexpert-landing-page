@@ -3,18 +3,18 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Menu, X, ArrowRight, Brain } from "lucide-react"
+import { Menu, X, Brain } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useConfig } from "@/hooks/use-config"
 
-// "/talks" (Issue #53) is a path served by api-service, not this static export: path links render as a plain
-// <a> (next/link would try a client-side route the bundle doesn't have); in-page anchors keep next/link.
+// "/talks" (Issue #53) is a path served by api-service, not this static export, and "Code" is GitHub: every link that
+// is not an in-page anchor renders as a plain <a> (next/link would try a client-side route the bundle doesn't have);
+// in-page anchors keep next/link. LEARN_LANDING_REPOSITION §1.2 D4: Talks, Learn, Code, API.
 const navLinks = [
   { href: "/talks", label: "Talks" },
-  { href: "#features", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#how-it-works", label: "How It Works" },
-  { href: "#developers", label: "Developers" },
+  { href: "#learn", label: "Learn" },
+  { href: "https://github.com/randallgann/llmexpert-platform", label: "Code" },
+  { href: "#developers", label: "API" },
 ]
 
 export function Navbar() {
@@ -38,12 +38,6 @@ export function Navbar() {
     }
   }
 
-  const handleSignup = () => {
-    if (config?.signupUrl) {
-      window.location.href = config.signupUrl
-    }
-  }
-
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       <nav className="mx-auto max-w-6xl px-2 sm:px-4 lg:px-8 py-4" aria-label="Main navigation">
@@ -61,7 +55,7 @@ export function Navbar() {
           {/* Desktop Navigation - hidden below lg */}
           <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) =>
-              link.href.startsWith("/") ? (
+              !link.href.startsWith("#") ? (
                 <a
                   key={link.href}
                   href={link.href}
@@ -85,10 +79,6 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <Button variant="ghost" size="sm" rounded="full" onClick={handleLogin}>
               Log in
-            </Button>
-            <Button size="sm" rounded="full" className="gap-1.5" onClick={handleSignup}>
-              Get Early Access
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
           </div>
 
@@ -146,7 +136,7 @@ export function Navbar() {
               <div className="flex-1 overflow-y-auto px-6 pt-4 pb-4">
                 {/* Nav Links Section */}
                 {navLinks.map((link) =>
-                  link.href.startsWith("/") ? (
+                  !link.href.startsWith("#") ? (
                     <a
                       key={link.href}
                       href={link.href}
@@ -178,16 +168,6 @@ export function Navbar() {
                   }}
                 >
                   Log in
-                </Button>
-                <Button
-                  rounded="full"
-                  className="py-6 text-base w-full"
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    handleSignup()
-                  }}
-                >
-                  Get Early Access
                 </Button>
               </div>
             </motion.div>

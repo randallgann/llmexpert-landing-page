@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
+import { Learn } from "@/components/learn"
 import { TalksSearch } from "@/components/talks-search"
 import { HowItWorks } from "@/components/how-it-works"
 import { Developers } from "@/components/developers"
@@ -26,6 +27,7 @@ export default function Home() {
       <Navbar />
 
       <Hero />
+      <Learn />
       <TalksSearch />
       {/* <ProductWalkthrough /> is not rendered until the walkthrough video exists.
           To bring it back: import it from "@/components/product-walkthrough" and render it here. */}

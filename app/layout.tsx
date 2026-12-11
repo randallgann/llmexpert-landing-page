@@ -14,14 +14,14 @@ const _ptMono = PT_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "llmexpert.io — AI widget, Transcription API and MCP server for YouTube knowledge",
+  title: "llmexpert.io — an open, running RAG platform to read, run and learn from",
   description:
-    "Turn YouTube videos, channels and playlists into searchable, cited knowledge: a branded Q&A widget for your site, a Transcription API, and an MCP server for AI agents.",
+    "A production RAG platform (YouTube and document ingest, vector search, timestamped answers, a /v1 API and an MCP server) with its code, plans and weekly walkthroughs public. Try the conference talks search live.",
   generator: "llmexpert.io",
   openGraph: {
-    title: "llmexpert.io — AI widget, Transcription API and MCP server for YouTube knowledge",
+    title: "llmexpert.io — an open, running RAG platform to read, run and learn from",
     description:
-      "Turn YouTube videos, channels and playlists into searchable, cited knowledge: a branded Q&A widget for your site, a Transcription API, and an MCP server for AI agents.",
+      "A production RAG platform (YouTube and document ingest, vector search, timestamped answers, a /v1 API and an MCP server) with its code, plans and weekly walkthroughs public. Try the conference talks search live.",
     url: "https://llmexpert.io",
     siteName: "llmexpert.io",
     type: "website",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "llmexpert.io — AI widget, Transcription API and MCP server for YouTube knowledge",
+    title: "llmexpert.io — an open, running RAG platform to read, run and learn from",
     description:
-      "Searchable, cited knowledge from YouTube: a Q&A widget for your site, a Transcription API, and an MCP server for AI agents.",
+      "A production RAG platform (YouTube and document ingest, vector search, timestamped answers, a /v1 API and an MCP server) with its code, plans and weekly walkthroughs public. Try the conference talks search live.",
     images: ["https://llmexpert.io/og.png"],
   },
   icons: {

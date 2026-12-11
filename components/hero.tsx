@@ -2,33 +2,27 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, MessageSquare, Paintbrush, Code, BarChart3 } from "lucide-react"
+import { ArrowRight, BookOpen, Code, PlayCircle } from "lucide-react"
 import { motion, useReducedMotion } from "framer-motion"
-import { useConfig } from "@/hooks/use-config"
 import { DemoModal } from "@/components/demo-modal"
 import { DemoChatPanel } from "@/components/demo-chat-panel"
 
+// LEARN_LANDING_REPOSITION §1.3: the hero says what the site is now (an open platform to learn from).
+const TOUR_URL = "https://github.com/randallgann/llmexpert-platform/blob/main/docs/learn/00-tour.md"
+
 const contentTypes = [
-  { icon: MessageSquare, label: "Auto-Ingest Channel", color: "text-blue-400" },
-  { icon: Paintbrush, label: "Branded Chat", color: "text-purple-400" },
-  { icon: Code, label: "Embed Anywhere", color: "text-green-400" },
-  { icon: BarChart3, label: "See What Fans Ask", color: "text-amber-400" },
+  { icon: Code, label: "Read the code", color: "text-blue-400" },
+  { icon: BookOpen, label: "Follow the walkthroughs", color: "text-purple-400" },
+  { icon: PlayCircle, label: "Try it live", color: "text-green-400" },
 ]
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion()
-  const { config } = useConfig()
 
   // Demo modal + chat panel state
   const [demoModalOpen, setDemoModalOpen] = useState(false)
   const [activeDemoWidgetId, setActiveDemoWidgetId] = useState<string | null>(null)
   const [activeDemoChannelName, setActiveDemoChannelName] = useState('')
-
-  const handleGetStarted = () => {
-    if (config?.signupUrl) {
-      window.location.href = config.signupUrl
-    }
-  }
 
   const handleChannelSelected = (demoWidgetId: string, channelName: string) => {
     setActiveDemoWidgetId(demoWidgetId)
@@ -57,8 +51,9 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-display text-balance mb-6 leading-[1.1]"
           >
-            <span className="text-foreground">Turn your YouTube channel into an </span><span className="text-gradient-blue">AI knowledge base</span>
-            {/* Frozen string (TRUST-02 / D-05): Turn your YouTube channel into an AI knowledge base */}
+            <span className="text-foreground">An open, running RAG platform</span>
+            <br />
+            <span className="text-gradient-blue">to read, run and learn from</span>
           </motion.h1>
 
           <motion.p
@@ -67,17 +62,9 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto mb-8 text-pretty leading-relaxed px-2"
           >
-            Turn YouTube videos, channels and playlists into searchable, cited knowledge — for your visitors with an embeddable chat widget, and for AI agents with the Transcription API and MCP server.{" "}
-            <a
-              href="#developers"
-              className="text-primary hover:underline whitespace-nowrap"
-              onClick={(e) => {
-                e.preventDefault()
-                document.getElementById("developers")?.scrollIntoView({ behavior: "smooth" })
-              }}
-            >
-              For developers →
-            </a>
+            I built llmexpert.io alone and run it on one server: YouTube videos and documents in, answers with timestamps out, a
+            versioned API and an MCP server for agents. Since December 2026 it exists to teach. The code is public, this site is the
+            reference deployment, and the walkthroughs explain how each part was planned, built and shipped.
           </motion.p>
 
           {/* Content type badges */}
@@ -114,34 +101,21 @@ export function Hero() {
           <motion.div
             initial={shouldReduceMotion ? {} : fadeUp.initial}
             animate={fadeUp.animate}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="mb-6"
-          >
-            <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
-              Now in <span className="text-gradient-blue">early access</span>
-            </p>
-            <p className="text-muted-foreground text-xs sm:text-sm">Add AI chat to your site. New accounts start with $5 of credit.</p>
-          </motion.div>
-
-          <motion.div
-            initial={shouldReduceMotion ? {} : fadeUp.initial}
-            animate={fadeUp.animate}
             transition={{ duration: 0.5, delay: 0.6 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3"
           >
-            <Button size="xl" rounded="full" className="gap-2 w-full sm:w-auto" onClick={handleGetStarted}>
-              Get Started
-              <ArrowRight className="w-4 h-4" />
+            <Button asChild size="xl" rounded="full" className="gap-2 w-full sm:w-auto">
+              <a href={TOUR_URL}>
+                Start with the tour
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </Button>
-            <Button
-              variant="outline"
-              size="xl"
-              rounded="full"
-              className="gap-2 bg-transparent w-full sm:w-auto"
-              onClick={() => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              Learn More
-              <ArrowRight className="w-4 h-4" />
+            {/* /talks is served by api-service, not this static export: a plain <a> (#53 §1). */}
+            <Button asChild variant="outline" size="xl" rounded="full" className="gap-2 bg-transparent w-full sm:w-auto">
+              <a href="/talks">
+                Try the talks search
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </Button>
           </motion.div>
 

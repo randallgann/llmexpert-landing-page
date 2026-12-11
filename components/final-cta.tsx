@@ -3,17 +3,12 @@
 import { motion, useReducedMotion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useConfig } from "@/hooks/use-config"
+
+// LEARN_LANDING_REPOSITION §1.3: the closing section is an invitation to read, not to sign up.
+const TOUR_URL = "https://github.com/randallgann/llmexpert-platform/blob/main/docs/learn/00-tour.md"
 
 export function FinalCTA() {
   const shouldReduceMotion = useReducedMotion()
-  const { config } = useConfig()
-
-  const handleGetStarted = () => {
-    if (config?.signupUrl) {
-      window.location.href = config.signupUrl
-    }
-  }
 
   return (
     <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
@@ -22,7 +17,6 @@ export function FinalCTA() {
         style={{
           border: "1px dashed",
           borderColor: "oklch(0.55 0.18 250 / 0.4)",
-          borderDasharray: "12 8",
         }}
       >
         <div className="relative max-w-3xl mx-auto text-center">
@@ -32,15 +26,18 @@ export function FinalCTA() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-display mb-6 text-foreground">
-              Be a founding customer
+              Read it, then run it
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-              LLMExpert is in early access. Join now: your account starts with $5 of credit, plus direct founder support.
+              Four public repos, the plans and packets behind every change, and this site to compare against. Start with the tour; a new
+              walkthrough lands every week.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="xl" rounded="full" className="gap-2 min-w-[200px]" onClick={handleGetStarted}>
-                Get Early Access
-                <ArrowRight className="w-4 h-4" />
+              <Button asChild size="xl" rounded="full" className="gap-2 min-w-[200px]">
+                <a href={TOUR_URL}>
+                  Start with the tour
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </Button>
               <Button
                 variant="outline"
@@ -49,7 +46,7 @@ export function FinalCTA() {
                 className="gap-2 min-w-[200px] bg-transparent"
                 onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
               >
-                Contact Us
+                Contact me
               </Button>
             </div>
           </motion.div>

@@ -45,9 +45,9 @@ const faqs: FAQ[] = [
       "YouTube channels are the primary focus, but it still works. It also takes docs/PDFs/TXT uploads and URL crawls — the same widget answers from whichever sources you provide.",
   },
   {
-    question: "Looking for usage-based pricing?",
+    question: "If the project is free, why is the API metered?",
     answer:
-      "Yes. The Transcription API and MCP server are pay as you go: $0.01 per minute for standard transcription, $0.03 per minute for Whisper (1-minute minimum per video), and $0.02 flat per query. The quote tool is free, so you can see the exact price before you transcribe. Everything is paid from one prepaid balance: top up $10, $25 or $100, and it never expires. New accounts start with $5 of credit. Widget and dashboard chat answers cost $0.02 per message, paid by the site owner.",
+      "Because the metering is part of what there is to learn. Every /v1 and MCP call is priced before it runs ($0.02 a query, $0.01 or $0.03 a transcribed minute), counted against a prepaid dollar balance or a daily free allowance, and payable in USDC over x402 without an account. The gates stay on so the walkthroughs describe running code, not a diagram. Walkthrough 02 follows one call through all of it.",
     id: "faq-token-plans",
   },
 ]
@@ -67,7 +67,7 @@ export function FAQ() {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">
             Frequently asked <span className="text-gradient-blue">questions</span>
           </h2>
-          <p className="text-muted-foreground">Common questions from creators connecting their channel</p>
+          <p className="text-muted-foreground">Common questions</p>
         </motion.div>
 
         <motion.div

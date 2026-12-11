@@ -14,11 +14,15 @@ const usagePrices = [
   { label: "Widget or dashboard chat answer", price: "$0.02", unit: "per message, paid by the site owner" },
 ]
 
+// LEARN_LANDING_REPOSITION §1.3: the metering is shown as the live demonstration it is, not as a plan to buy.
 const usageNotes = [
-  "1-minute minimum per video",
-  "quote is free: see the exact price before you transcribe",
-  "The same prices through the API, the MCP server and x402",
+  "10 talks searches a day with no account, 20 with a free one, $0.02 each after that",
+  "quote is free: the exact price before any transcription",
+  "No API key? transcribe, collection queries and the talks search take USDC on Base over x402",
+  "New accounts start with $5 of credit",
 ]
+
+const WALKTHROUGH_02_URL = "https://github.com/randallgann/llmexpert-platform/blob/main/docs/learn/02-mcp-call-to-metered-query.md"
 
 export function Pricing() {
   const shouldReduceMotion = useReducedMotion()
@@ -39,10 +43,11 @@ export function Pricing() {
           className="text-center mb-10 sm:mb-16"
         >
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-display mb-4">
-            <span className="text-gradient-blue">Pay as you go</span>
+            How the API is <span className="text-gradient-blue">metered</span>
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
-            One prepaid balance for everything: top up $10, $25 or $100; it never expires. New accounts start with $5.
+            Every call is priced before it runs, counted after, and refused when the money is not there. This is the live metering
+            code the walkthroughs explain, not a plan to pick.
           </p>
         </motion.div>
 
@@ -76,10 +81,17 @@ export function Pricing() {
             ))}
           </ul>
 
-          <Button size="lg" rounded="full" className="w-full sm:w-auto gap-2" onClick={handleLogin}>
-            Log In / Sign Up
-            <ArrowRight className="w-4 h-4" />
-          </Button>
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <Button asChild size="lg" rounded="full" className="w-full sm:w-auto gap-2">
+              <a href={WALKTHROUGH_02_URL}>
+                Read how it works: walkthrough 02
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </Button>
+            <Button variant="ghost" size="lg" rounded="full" className="w-full sm:w-auto" onClick={handleLogin}>
+              Log in
+            </Button>
+          </div>
         </motion.div>
       </div>
     </section>
