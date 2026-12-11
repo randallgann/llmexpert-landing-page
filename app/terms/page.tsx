@@ -106,10 +106,10 @@ export default function TermsPage() {
 
           <h2 className="text-xl font-semibold text-foreground mt-8 mb-4">Contact Us</h2>
           <p className="text-muted-foreground leading-relaxed">
-            If you have questions about these Terms, please contact us at{" "}
-            <a href="mailto:legal@llmexpert.io" className="text-primary hover:underline">
-              legal@llmexpert.io
-            </a>
+            If you have questions about these Terms, please use the{" "}
+            <Link href="/#contact" className="text-primary hover:underline">
+              contact form
+            </Link>
             .
           </p>
         </div>

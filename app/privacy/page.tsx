@@ -79,15 +79,15 @@ export default function PrivacyPage() {
           <p className="text-muted-foreground leading-relaxed">
             You have the right to access, correct, or delete your personal information at any time.
             You may also opt out of marketing communications by clicking the unsubscribe link in any
-            email we send. To exercise these rights, please contact us at the address below.
+            email we send. To exercise these rights, please use the contact form linked below.
           </p>
 
           <h2 className="text-xl font-semibold text-foreground mt-8 mb-4">Contact Us</h2>
           <p className="text-muted-foreground leading-relaxed">
-            If you have questions about this Privacy Policy, please contact us at{" "}
-            <a href="mailto:privacy@llmexpert.io" className="text-primary hover:underline">
-              privacy@llmexpert.io
-            </a>
+            If you have questions about this Privacy Policy, please use the{" "}
+            <Link href="/#contact" className="text-primary hover:underline">
+              contact form
+            </Link>
             .
           </p>
 

@@ -139,15 +139,10 @@ export default function DocsPage() {
         <section className="mb-12">
           <h2 className="text-xl font-semibold text-foreground mb-4">Support</h2>
           <p className="text-muted-foreground leading-relaxed">
-            Need help? Reach out via our{" "}
+            Need help? Send a message through the{" "}
             <Link href="/#contact" className="text-primary hover:underline">
               contact form
-            </Link>{" "}
-            or email us directly at{" "}
-            <a href="mailto:support@llmexpert.io" className="text-primary hover:underline">
-              support@llmexpert.io
-            </a>
-            .
+            </Link>.
           </p>
         </section>
 
