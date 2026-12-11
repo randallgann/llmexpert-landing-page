@@ -25,3 +25,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Internal working files: kept on disk, not published
+.planning/
+docs/review/
+TRUST-AUDIT.md
