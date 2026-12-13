@@ -20,20 +20,18 @@ type ShortPlayerProps = {
 export function ShortPlayer({ src, poster, title, mode, active = false, onActivate, onEnded }: ShortPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const shouldReduceMotion = useReducedMotion()
-  const still = mode === "loop" && shouldReduceMotion === true
 
-  // R4: the static HTML carries autoplay before hydration knows the visitor's motion setting. If the visitor asks
-  // for reduced motion, stop it and reset to the poster. Hydration does not patch a mismatched attribute, so the
-  // exported autoplay/loop stay on the element and must be cleared here, or load() would start it again.
-  // load() is the reset: with preload="none" it fetches nothing.
+  // R4b: no autoplay or loop in the markup, so a visitor who asks for reduced motion downloads no mp4 at all
+  // (preload="none" and the poster only). Only when the motion setting is known and is exactly false does the
+  // hero start, muted, from here. null (not yet known, the server render) and true do nothing.
   useEffect(() => {
     const video = videoRef.current
-    if (!video || !still) return
-    video.autoplay = false
-    video.loop = false
-    video.pause()
-    video.load()
-  }, [still])
+    if (!video || mode !== "loop" || shouldReduceMotion !== false) return
+    video.loop = true
+    video.play().catch(() => {
+      // A refused autoplay leaves the poster, which is the reduced-motion view anyway.
+    })
+  }, [mode, shouldReduceMotion])
 
   // R5: the card owns which slug plays. Becoming active plays with sound (still inside the click's user activation);
   // losing it pauses and resets to the poster. currentTime = 0 alone would leave the first frame showing, so load().
@@ -65,8 +63,6 @@ export function ShortPlayer({ src, poster, title, mode, active = false, onActiva
           preload="none"
           playsInline
           muted
-          autoPlay={!still}
-          loop={!still}
         />
       </div>
     )
