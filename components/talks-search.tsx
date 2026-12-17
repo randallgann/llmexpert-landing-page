@@ -48,7 +48,7 @@ export function TalksSearch() {
           className="text-center mb-10 sm:mb-12"
         >
           <p className="text-xs uppercase tracking-wide text-primary mb-3">Conference Talks 2026</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">Ask 488 talks from 9 conferences of 2026</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-display mb-4">Ask the 2026 conference talks</h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
             Answers cite each talk and open the video at the second it was said.
           </p>
